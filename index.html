@@ -826,6 +826,18 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
  #friend-sheet #friend-goal{display:none}
  #friend-sheet .friend-card{margin-bottom:6px}
 }
+#half-shells[data-seams] .hs-tally{display:grid;row-gap:2px;text-align:center}
+#half-shells[data-seams] #hs-basket{grid-column:1;grid-row:1/3}
+#half-shells[data-seams] :is(#hs-count,#hs-trail){grid-column:2}
+#half-shells[data-seams] #hs-trail{display:flex;gap:2px;min-width:40px}
+#half-shells[data-seams] #hs-trail i{height:4px;transition:background-color .12s}
+#half-shells[data-seams] #hs-trail .past{background:#228064}
+#half-shells[data-seams] #hs-trail .here{background:#dfa052}
+#half-shells .hs-tiles .hs-shard.hs-drag{pointer-events:none}
+#half-shells .hs-tiles .hs-shard.hs-drag svg *{pointer-events:none}
+#half-shells .hs-tiles .hs-shard.locking{--line:#18674b;transition:transform 85ms ease-out}
+#half-shells .hs-tiles .hs-shard.locking>svg{filter:drop-shadow(0 0 3px #eeae43) drop-shadow(0 2px 2px #78492561)}
+#half-shells .hs-tiles .hs-shard .hs-stitch{pointer-events:none;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <svg class="hs-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 
@@ -948,6 +960,9 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
  <g id="pt-dish5"><ellipse rx="279" ry="145" fill="#b66c30" stroke="#70431d" stroke-width="3"/><ellipse rx="265" ry="134" fill="#f6e3be" stroke="#efbc69" stroke-width="3"/><ellipse rx="278" ry="143" fill="url(#pt-fleck)"/><ellipse rx="246" ry="122" stroke="#b9925d" opacity=".64" stroke-width="1.6" fill="none"/><use href="#pt-osmanthus" x="-215"/><use href="#pt-osmanthus" transform="translate(215 0) rotate(178)"/></g>
  <g id="pt-twin"><use href="#ps-whole" transform="scale(.765)"/></g>
  <!-- 主页与选关使用相同的手绘整壳、凹窝、红衣仁。 -->
+ <linearGradient id="ps-toasted" x1=".17" y1="0" x2=".04" y2="1">
+  <stop stop-color="#ffe5ab"/><stop offset=".32" stop-color="#f1bc77"/><stop offset=".74" stop-color="#d98745"/><stop offset="1" stop-color="#b46336"/>
+ </linearGradient>
  <linearGradient id="ps-baked" x1="0" y1="0" x2=".14" y2="1">
   <stop stop-color="#fff0b7"/><stop offset=".3" stop-color="#ffda86"/><stop offset=".74" stop-color="#f3b759"/><stop offset="1" stop-color="#ce7b37"/>
  </linearGradient>
@@ -1374,7 +1389,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
  <div class="hs-name"><h2 id="hs-level-title">找另一半</h2><div class="hs-tally"><svg id="hs-basket" viewBox="-108 -88 216 168" aria-hidden="true"></svg><span id="hs-count" aria-live="polite">0 / 3</span><span id="hs-trail"></span></div><span id="hs-clock" role="timer" hidden>00:45</span><div id="hs-meter" hidden><span id="hs-load-label">盘内</span><span id="hs-load">0 / 20</span><i aria-hidden="true"></i></div></div>
  <div class="hs-tools">
   <button type="button" id="hs-pause" aria-label="暂停" title="暂停" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" style="stroke-width:3.3"/></svg></button>
-  <button type="button" id="hs-shuffle" title="翻动花生，点一下或在盘里来回划" aria-label="翻动花生，点一下或在盘里来回划"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5C5.6 2 16.4 1 19 8.4m-5-2 5.2 2.4 1.6-5M3 15.5c0-2.3 2.4-4 5.1-3.5 3 .6 3 1 6.1.2C18 11 21 12.8 21 15.6c0 3.4-4 5-7.2 4-2.5-.8-3.1-.6-5.1 0C5.8 20.4 3 18.4 3 15.5ZM6.3 15c.6-.5 1.3-.6 2-.4"/></svg><span>翻动</span></button>
+  <button type="button" id="hs-shuffle" title="点一下翻动，或从空白处画大圈" aria-label="点一下翻动，或从空白处画大圈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5C5.6 2 16.4 1 19 8.4m-5-2 5.2 2.4 1.6-5M3 15.5c0-2.3 2.4-4 5.1-3.5 3 .6 3 1 6.1.2C18 11 21 12.8 21 15.6c0 3.4-4 5-7.2 4-2.5-.8-3.1-.6-5.1 0C5.8 20.4 3 18.4 3 15.5ZM6.3 15c.6-.5 1.3-.6 2-.4"/></svg><span>翻动</span></button>
   <button type="button" id="hs-hint" aria-pressed="false" title="提示一对" aria-label="提示一对"><svg viewBox="0 0 24 24"><path d="M9 17c-.3-2.9-4-4.3-4-8a7 7 0 0 1 14 0c0 3.7-3.7 5-4 8zM10 20h4m-3 2h2M9 9q.3-2.5 2.8-3"/></svg><span>提示</span></button>
   <button type="button" id="hs-sound" aria-label="关闭声音" title="关闭声音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="waves" d="M15.7 8.5a5 5 0 0 1 0 7M18.8 5.6a9 9 0 0 1 0 12.8"/><path class="slash" d="m16 10 5 5m0-5-5 5"/></svg></button>
  </div>
@@ -1797,7 +1812,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
    const shell=svg('g',{transform:'scale(1 '+flip+')'},g);
    const inside=svg('g',{'clip-path':'url(#hs-shape'+i+')'},shell);
    if(side==='W'){
-    path(inside,d,'url(#ps-baked)');
+    path(inside,d,levels[scene].no==='02'&&index===1?'url(#ps-toasted)':'url(#ps-baked)');
     // 纵肋随腰身收紧，横向短脉交错分叉，绕向两端。
     let net='';
     for(const [j,lane] of [-.76,-.42,-.06,.32,.68].entries()){
@@ -1918,7 +1933,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
  const stackedChips=()=>levels[scene].no==='18';
  const shardId=(nut,mask)=>nut+'_'+mask;
  const shardTypes=new Map();
- let fractures=[],chipScale=1;
+ let fractures=[],chipScale=1,bestRun=0;
  const chipPoint=([x,y])=>x.toFixed(2)+' '+y.toFixed(2);
  const chipLine=pts=>'M'+pts.map(chipPoint).join('L');
  function crack(a,b){
@@ -2065,6 +2080,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   return kinds.map(pod);
  }
  function startChips(state){
+  bestRun=[1,2,3].includes(state?.bestRun)?state.bestRun:0;
   chipScale=state?.chipScale||0;
   fractures=outlines.map((_,index)=>fracture(index));
   const keys=state?.pool||outlines.flatMap((_,i)=>(waistTask()?[5,2,8]:[1,2,4,8]).map(m=>shardId(i,m)));
@@ -3191,8 +3207,11 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
    use(a.name,view,move(x,y));use(b.name,view);
   }else if(active){
    const c=chipOf(active);
-   view.setAttribute('viewBox',[-c.w/2-7,-c.h/2-7,c.w+14,c.h+14].join(' '));
-   use(c.name,view);
+   // 保留整颗的位置关系，方便拇指挡住盘面时看断口。只描出外缘，不标出下一片。
+   view.setAttribute('viewBox','-94 -46 188 92');
+   const rim=q('#hs-shape'+c.nut+' path').getAttribute('d');
+   path(view,rim,'#e6ba7124','#ac875c',2.3,{'stroke-dasharray':'6 5'});
+   use(c.name,view,move(c.x,c.y));
   }else{
    const ids=all?done:outlines.map((_,i)=>i).filter(i=>!done.includes(i));
    const cols=ids.length===1?1:2;
@@ -3200,20 +3219,34 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
    ids.forEach((id,k)=>use('hs-n'+id+'W',view,move(cols===1||k===2?0:(k-.5)*195,k<2?0:85,1,-6)));
   }
   const needed=n*(waistTask()?2:3),left=parts.size-(n-done.length);
-  if(all)prompt(n===1?'咔哒，一颗拼好了':n+' 颗花生拼好了','接好 '+needed+' 次 · 试错 '+(attempts-needed)+' 次');
+  if(!steps()){
+   const trail=q('#hs-trail'),made=needed-left;
+   for(let j=0;j<needed;j++)trail.children[j].className=j<made?'past':j===made?'here':'';
+   trail.setAttribute('aria-label','已接 '+made+' 道缝，共 '+needed+' 道');
+  }
+  if(all)prompt(bestRun===3?(n===1?'一笔拼好了一颗':n+' 颗都拼好了'):(n===1?'咔哒，一颗拼好了':n+' 颗花生拼好了'),
+   (bestRun===3?'一笔连上 4 片':'接好 '+needed+' 次')+' · 试错 '+(attempts-needed)+' 次');
+  else if(partner&&held?.chain){
+   if(connects(chipOf(active),chipOf(partner)))prompt('断口贴上了','稍停扣住，接着拖下一片');
+   else prompt('断口对不上','别松手，换一片试试');
+  }
   else if(partner)prompt('比一比两道断口','松手试拼，看看纹路能否接上');
+  else if(held?.chain&&held.moved){
+   const bits=chipOf(active).mask.toString(2).replaceAll('0','').length;
+   prompt(held.links?(bits===3?'只差最后一片':'接上了两片'):'沿断口找相邻的壳','拖到下一片，稍停就扣住');
+  }
   else if(lit)prompt('这两块的断口相合','点亮起的两块，或拖到一起');
   else if(active){
    const c=chipOf(active);
    prompt(c.frame?'补上中间的缺口':c.mask&(c.mask-1)?'这几片已经接好了':'找一条吻合的断边','轻点另一块，或拖过去试拼');
-  }else if(needed!==left)prompt('已拼接 '+(needed-left)+' / '+needed+' 次','接好的壳块可以继续拼');
+  }else if(needed!==left)prompt('已接好 '+(needed-left)+' / '+needed+' 道缝',left===1?'再扣最后一片':waistTask()?'给下一颗补齐腰身':'可以点两片，也可以连着拖');
   else if(levels[scene].no==='17')prompt('整盖已扣好，剩一只碎盖','沿网纹接好四片，拼齐就扣上');
   else if(levels[scene].no==='22')prompt('八块壳，两只盖','两只底壳都装好了，沿断口拼盖');
-  else if(n===1)prompt('把四片壳拼成一颗','点两片或拖到一起 · 画圈翻动');
+  else if(n===1)prompt('试试一笔拼好四片','拖到另一片，稍停再接着拖');
   else if(waistTask())prompt('给三颗花生补齐腰身','轻点腰片，再点缺口');
-  else if(stackedChips())prompt('从碎壳堆里拼出两颗','点露出的壳边，或画圈翻动');
+  else if(stackedChips())prompt('从碎壳堆里拼出两颗','点露出的壳边，空白处画圈翻动');
   else if(levels[scene].no==='06')prompt('两颗花生的腰身很像','比一比两头的断口和斜纹');
-  else prompt('八片碎壳，两颗花生','沿壳纹找能接上的两片');
+  else prompt('一浅一深，两颗花生','看壳色，沿断口连着拼');
  }
  function chipFlight(a,b,startA,startB,size,finish,goal,whole,last){
   const layer=svg('g',{},fx),ua=use(a.name,layer),ub=use(b.name,layer);
@@ -3266,7 +3299,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   }
   frame(begin);
  }
- function tryChips(aKey,bKey,from){
+ function tryChips(aKey,bKey,from,carry=null,links=0){
   const a=chipOf(aKey),b=chipOf(bKey),ap=slotOf(aKey),bp=slotOf(bKey);
   active=partner=lit=null;attempts++;
   if(!connects(a,b)){
@@ -3289,18 +3322,29 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
    makeShard(id);goal=parts.get(id);
    const c=goal.chip,ang=at.lean*Math.PI/180,dx=(c.x-target.x)*chipScale,dy=(c.y-target.y)*chipScale;
    goal.base={x:at.x+Math.cos(ang)*dx-Math.sin(ang)*dy,y:at.y+Math.sin(ang)*dx+Math.cos(ang)*dy,lean:at.lean,z:12};
-   if(!waistTask())chipLayout(true);
+   // 连拖中，先计算松手时能放得下的布局并用于存档。手仍在盘中时，其余碎片留在原处。
+   if(carry){
+    const scale=chipScale,bases=[...parts.values()].map(item=>[item,item.base]);
+    chipLayout(true);
+    carry.park={scale:chipScale,bases:new Map([...parts].map(([id,item])=>[id,item.base]))};
+    chipScale=scale;
+    for(const [item,base] of bases)item.base=base;
+    goal.base={...at,z:12};
+   }else if(!waistTask())chipLayout(true);
    else if(mask===10)goal.base={x:at.x,y:Math.sign(at.y)*73,lean:Math.round(at.lean/180)*180,z:2};
    finish={...chipPose(goal),scale:chipScale*chipFactor()};
   }
   pool=[...parts.keys()];
   const last=done.length===n;
   if(last){phase='won';markClear()}
-  setChipSlots();refresh();save();
-  foley(whole?'crisp':'chip',pan(finish),minimal?0:whole?.15:.165);
+  bestRun=Math.max(bestRun,links+1);
+  setChipSlots();
+  if(carry)continueWith(carry,goal);
+  refresh();save();
+  foley(whole?'crisp':'chip',pan(finish),minimal||carry?0:whole?.15:.165);
   if(whole)collect(harvestNut(a.nut),finish,steps()?423:267);
   if(whole&&steps()&&!minimal)foley('snap',pan(finish),.385);
-  if(whole)pulse();
+  pulse();
   if(last&&!continuing())foley('win',0,minimal ? .23 : steps() ? .63 : .43);
   if(!minimal){
    for(const [id,item] of parts){
@@ -3308,9 +3352,9 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
     const p=old.get(id),q=slotOf(id);
     if(Math.hypot(p.x-q.x,p.y-q.y)>.1||p.lean!==q.lean)spring(id,{...p,angle:p.lean});
    }
-   chipFlight(a,b,from||{...ap,angle:ap.lean},{...bp,angle:bp.lean},size,finish,goal,whole,last);
+   if(!carry)chipFlight(a,b,from||{...ap,angle:ap.lean},{...bp,angle:bp.lean},size,finish,goal,whole,last);
   }else if(last)displayWin();
-  if(whole&&!last)prompt('咔哒，拼好一颗','还剩 '+(n-done.length)+' 颗');
+  if(whole&&!last)prompt(links===2?'一笔拼好一颗':'咔哒，拼好一颗','还剩 '+(n-done.length)+' 颗');
  }
  function magnify(on){
   big.hidden=!on;tiles.inert=on;loupe.setAttribute('aria-expanded',String(on));
@@ -3987,6 +4031,38 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
  // 点「翻动」时略微错开落盘时间。触碰即落稳，避免打断操作。
  const landing=new Set();
  function settle(){for(const a of landing)a.cancel();landing.clear()}
+ // 第一盘先看到这一颗完整的花生。裂纹沿本局的实际断口生长，四片随后各自落向可抓取的位置。
+ function crackOpen(){
+  if(minimal||parts.size!==4)return;
+  const layer=svg('g',{'pointer-events':'none'},fx),start=performance.now();
+  const angle=portrait?67:-11,r=angle*Math.PI/180,scale=Math.min(1.77,sz/100);
+  const shell=svg('g',{},layer),pieces=[];
+  use('hs-n0W',shell);
+  const cracks=fractures[0].paths.filter(e=>e.right).map(({pts})=>
+   path(shell,chipLine(pts.slice().reverse()),'none','#874724',1.9,{'stroke-linecap':'round','stroke-linejoin':'round',pathLength:1,'stroke-dasharray':1}));
+  for(const {chip:c,slot} of parts.values()){
+   const startX=scale*(c.x*Math.cos(r)-c.y*Math.sin(r)),startY=scale*(c.x*Math.sin(r)+c.y*Math.cos(r));
+   pieces.push({node:use(c.name,layer),x:startX,y:startY,end:slots[slot]});
+  }
+  tiles.style.opacity=0;
+  const motion={cancel(){tiles.style.removeProperty('opacity');layer.remove();landing.delete(motion)}};
+  landing.add(motion);
+  function frame(now){
+   if(!layer.isConnected)return;
+   const age=now-start,t=unit((age-310)/455),rise=Math.sin(Math.PI*t);
+   shell.setAttribute('opacity',t>0?0:1);
+   shell.setAttribute('transform',move(0,0,scale*(1-.035*Math.sin(Math.PI*unit(age/310))),angle));
+   for(const line of cracks)line.setAttribute('stroke-dashoffset',1-unit((age-144)/157));
+   for(const {node,x,y,end} of pieces){
+    const b=ease(t)+.023*Math.sin(3*Math.PI*t)*t;
+    node.setAttribute('opacity',t>0?1:0);
+    node.setAttribute('transform',move(x+(end.x-x)*b,y+(end.y-y)*b-18*rise,
+     scale+(sz/100-scale)*b+.045*rise,angle+shortest(end.lean-angle)*b));
+   }
+   if(t<1)requestAnimationFrame(frame);else motion.cancel();
+  }
+  frame(start);
+ }
  function toss(){
   if(minimal)return;
   for(const item of parts.values()){
@@ -4131,19 +4207,19 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   else if(isSpread()&&phase==='live'&&scene!==5)prompt(spreadKind()==='sieve'?'竹筛摊开了整盘':'上层壳吹到了盘边','趁现在合几对，稍后自动归位');
   else if(levels[scene].no==='24')prompt('先合上六对留仁壳','每窝一粒，合完再挑一粒留种');
   else if(levels[scene].no==='20')prompt('刚补过的仁藏在壳里','对照腰线和红仁位置，合上六对');
-  else if(scene===0)prompt('点两瓣，或拖到一起','沿盘边划过，松手翻动');
+  else if(scene===0)prompt('点两瓣，或拖到一起','从空白处画大圈翻动');
   else if(scene===1)prompt(overtime?'慢慢拼完':'36 秒，合上 6 对','先数窝，再看收腰 · 错配不扣时');
   else if(scene===18)prompt(overtime?'慢慢拼完':'35 秒，合上 7 对',overtime?'空壳看腰线，红仁找互补':'先数窝 · 错配扣 2 秒');
   else if(scene===21)prompt(overtime?'慢慢拼完':'40 秒，合上 8 对',overtime?'空壳看腰线，红仁找互补':'点露出的壳边 · 错配扣 2 秒');
-  else if(scene===6)prompt('点露出的壳边翻到上面','沿盘边划过，松手翻动');
+  else if(scene===6)prompt('点露出的壳边翻到上面','从空白处画大圈翻动');
   else if(scene===14){
    const red=outlines.filter((p,i)=>p.pattern!==undefined&&!done.includes(i)).length;
    const empty=n-done.length-red;
    prompt([empty&&empty+' 对空壳',red&&red+' 对留仁壳'].filter(Boolean).join('，'),
     !red?'对齐尖头，看腰线偏向哪端':!empty?'让红仁对准另一瓣的空窝':'空壳看腰线，红仁找互补');
   }
-  else if(scene===3)prompt('从壳堆里找出 10 对','点壳边拿起，在盘里画圈翻动');
-  else if(isDaily())prompt(overtime?'慢慢拼完':'空壳看腰线，红仁找互补',overtime?'加时不计纪录':'来回划或画圈，松手翻动');
+  else if(scene===3)prompt('从壳堆里找出 10 对','点壳边拿起，空白处画圈翻动');
+  else if(isDaily())prompt(overtime?'慢慢拼完':'空壳看腰线，红仁找互补',overtime?'加时不计纪录':'从空白处画大圈翻动');
   else if(scene===4)prompt(overtime?'慢慢拼完':'45 秒，合上 10 对',overtime?'带仁的两瓣要刚好互补':'拼错扣 2 秒 · 提示 1 次');
   else if(scene===5)rainPrompt();
   else prompt('点两瓣，对齐凹窝','合上后，每窝刚好一粒仁');
@@ -4361,12 +4437,12 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   const back=el.animate([{transform:pose(1),easing:'cubic-bezier(.28,0,.24,1)'},{transform:pose(-.032),offset:.74,easing:'ease-out'},{transform:pose(0)}],{duration:258});
   landing.add(back);back.onfinish=()=>landing.delete(back);
  }
- function attempt(a,b,from){
+ function attempt(a,b,from,links=0){
   if(!onDish(a)||!onDish(b)||a===b||!playable())return;
   if(isBag()){dropSeed(a,b,from);return}
   if(isSeat()){trySeat(a,b,from);return}
   if(isCoat()){tryCoat(a,b,from);return}
-  if(usesPieces()){tryChips(a,b,from);return}
+  if(usesPieces()){tryChips(a,b,from,null,links);return}
   attempts++;
   if(canJoin(a,b)){join(a,b,from);return}
   // 点错或拖错都同时放下两瓣，提示不预选下一瓣。
@@ -4404,14 +4480,111 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   if(active&&active!==key){attempt(active,key);return}
   active=active?null:key;partner=null;refresh();
  }
+ // 碎壳可以一路接下去。手指停稳才扣住，划过其他碎片不会帮玩家做选择。
+ // 长壳在盘沿试扣时，把两片当作同一个轮廓，向盘内让出空间。
+ // 指尖的命中仍以原始落点计算，同一次停留只算一次。
+ function fitSeam(a,b,t){
+  const [ox,oy]=chipOffset(a,b,4);
+  const scale=.01*sz,rx=W*.403,ry=H*.40;
+  let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+  for(const chip of [a,b]){
+   for(const [u,v] of chip.points){
+    const x=u+(chip===a?ox:0),y=v+(chip===a?oy:0);
+    const h=(x*t.c-y*t.s)*scale,k=(x*t.s+y*t.c)*scale;
+    left=Math.min(left,h);right=Math.max(right,h);top=Math.min(top,k);bottom=Math.max(bottom,k);
+   }
+  }
+  const size=Math.min(1,1.72*rx/(right-left),1.72*ry/(bottom-top));
+  const mx=(left+right)*.5*size,my=(top+bottom)*.5*size;
+  const cx=t.x+mx,cy=t.y+my;
+  const edge=Math.hypot(cx/Math.max(8,rx-(right-left)*.47*size),cy/Math.max(8,ry-(bottom-top)*.47*size));
+  const shift=edge>1?1/edge-1:0;
+  const x=cx*shift,y=cy*shift;
+  const px=x*table.clientWidth/W,py=y*table.clientHeight/H;
+  return {size,x:((ox*t.c-oy*t.s)*scale*size+t.x)*table.clientWidth/W+px,
+   y:((ox*t.s+oy*t.c)*scale*size+t.y)*table.clientHeight/H+py,
+   target:'translate(-50%,-50%) translate('+px+'px,'+py+'px) rotate('+t.lean+'deg) scale('+size+')'};
+ }
+ function clearStitch(hand){
+  hand.stitch?.remove();hand.stitch=null;
+  hand.rim?.classList.remove('locking');
+  hand.rim?.style.removeProperty('transform');hand.rim=hand.fit=null;
+ }
+ // 只让手指试到的那道接缝变亮，不提前点亮同组的其他碎片。
+ function showStitch(hand,hit){
+  const target=parts.get(hit),a=chipOf(hand.key),b=target.chip;
+  const cuts=b.cuts.filter(u=>a.cuts.some(v=>v.edge===u.edge));
+  hand.rim=target.el;hand.rim.classList.add('locking');
+  hand.fit=fitSeam(a,b,slotOf(hit));
+  hand.rim.style.transform=hand.fit.target;
+  hand.stitch=svg('g',{class:'hs-stitch',transform:move(-b.x,-b.y),'pointer-events':'none'},target.svg);
+  for(const cut of cuts){
+   const d=chipLine(cut.points);
+   path(hand.stitch,d,'none','#b96f1e',5);
+   const glint=path(hand.stitch,d,'none','#fff6b7',3.6,{pathLength:1,'stroke-dasharray':1});
+   if(!minimal)glint.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:165});
+  }
+ }
+ function queueJoin(hand,hit,e){
+  hand.px=e.clientX;hand.py=e.clientY;
+  if(hand.waiting===hit&&hand.dwell&&Math.hypot(hand.px-hand.anchorX,hand.py-hand.anchorY)<14)return;
+  clearTimeout(hand.dwell);hand.dwell=0;
+  clearStitch(hand);hand.waiting=hit;
+  if(!hit||!connects(chipOf(hand.key),chipOf(hit)))return;
+  showStitch(hand,hit);hand.anchorX=hand.px;hand.anchorY=hand.py;
+  hand.dwell=setTimeout(()=>{
+   if(held!==hand||partner!==hit||!playable()||!onDish(hand.key)||!onDish(hit))return;
+   const key=hand.key,from=handPose(hand.el,key);
+   const whole=(chipOf(key).mask|chipOf(hit).mask)===15;
+   clearTimeout(hand.dwell);hand.dwell=0;
+   clearStitch(hand);
+   if(whole)stop(true);
+   tryChips(key,hit,from,whole?null:hand,hand.links);
+  },165);
+ }
+ // 拼合后换成真正接好的壳块。捕获留在盘子上，原先两片的移除不会中断手势。
+ function continueWith(hand,goal){
+  const {el,chip}=goal,p=slotOf(chip.id);
+  hand.key=active=chip.id;hand.el=el;hand.links++;
+  hand.waiting=null;hand.joinX=hand.px;hand.joinY=hand.py;
+  const box=table.getBoundingClientRect();
+  hand.x=box.left+box.width*(.5+p.x/W);hand.y=box.top+box.height*(.5+p.y/H);
+  el.classList.add('hs-drag','hs-down');
+  carryChip(hand,hand.px-hand.x,hand.py-hand.y,p.lean);
+  if(!minimal){
+   const base='translate(-50%,-50%) scale(';
+   goal.svg.animate([.91,1.13,1.09].map(s=>({transform:base+s+')'})),{duration:170,easing:'ease-out'});
+  }
+ }
+ function carryChip(hand,dx,dy,angle){
+  // 拇指与壳错开一点，长壳缩到不遮住下一道断口的大小。判断落点始终跟随手指。
+  const box=table.getBoundingClientRect(),p=slotOf(hand.key),c=chipOf(hand.key);
+  const w=(c.w+8)*sz*.01*box.width/W,h=(c.h+8)*sz*.01*box.height/H;
+  const short=Math.min(box.width,box.height),size=Math.min(1,short*.36/Math.max(w,h));
+  const edgeX=(Math.abs(p.c)*w+Math.abs(p.s)*h)*size*.55,edgeY=(Math.abs(p.s)*w+Math.abs(p.c)*h)*size*.55;
+  const x0=(.5+p.x/W)*box.width,y0=(.5+p.y/H)*box.height;
+  const x=Math.max(edgeX,Math.min(box.width-edgeX,x0+dx)),rise=hand.touch?Math.min(40,short*.095):12;
+  const y=Math.max(edgeY,Math.min(box.height-edgeY,y0+dy-rise));
+  const tilt=minimal?0:Math.max(-14,Math.min(14,(dy*p.c-dx*p.s)*.24));
+  hand.el.style.transform='translate(-50%,-50%) translate('+(x-x0)+'px,'+(y-y0)+'px) perspective(600px) rotate('+angle+'deg) rotateX('+tilt+'deg) scale('+size+')';
+ }
+ function underFinger(hand,e){
+  // 刚接好时，底下即使还有一片也不能自动再接。
+  if(hand.links&&Math.hypot(e.clientX-hand.joinX,e.clientY-hand.joinY)<14)return null;
+  return over(e,hand.key);
+ }
  function grab(e,key){
   if(held||!e.isPrimary||e.button!==0||!playable())return;
   e.preventDefault();prime();clearTimeout(timer);
   if(trial&&trial.key!==key)unstick(true);
   const el=parts.get(key).el;
   if((!active||active===key)&&trial?.key!==key)foley(isCoat()&&!chipOf(key).bean?'peel':'lift',pan(slotOf(key)));
-  held={key,el,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,stroke:shuf.disabled?null:startStroke(e)};
-  el.classList.add('hs-down');el.setPointerCapture(e.pointerId);
+  // 按下时就划分两条操作路径，拿起的壳始终留在手里，不会中途变成翻盘。
+  const chain=!!leg().chips&&!waistTask();
+  const holder=chain?tiles:el;
+  held={key,el,holder,chain,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,
+   touch:e.pointerType==='touch',links:0,dwell:0};
+  el.classList.add('hs-down');holder.setPointerCapture(e.pointerId);
  }
  // 点在轮廓内时距离为零，点在轮廓外时取离壳边最近的距离平方。
  function edgeDistance2(outline,u,v){
@@ -4446,12 +4619,13 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   }
   return exact?null:near;
  }
- // 在空白处按下就能拨动。若从壳上起手，直拖到另一瓣仍是试合，绕圈或来回划动可以翻动。
+ // 手势开始于空白处。短边越小，所需的圈越小，但小幅手抖始终无效。
  function startStroke(e){
   const b=table.getBoundingClientRect(),unit=Math.min(b.width,b.height);
   return {id:e.pointerId,x:e.clientX,y:e.clientY,lastX:0,lastY:0,distance:0,area:0,
+   minX:0,maxX:0,minY:0,maxY:0,maxDisplacement:0,diameter:Math.min(115,Math.max(60,unit*.22)),
    sx:b.width/W,sy:b.height/H,cx:b.left+b.width/2-e.clientX,cy:b.top+b.height/2-e.clientY,
-   rx:b.width*.390,ry:b.height*.393,r:unit*.258,limit:Math.min(30,Math.max(18,unit*.056)),
+   rx:b.width*.390,ry:b.height*.393,r:unit*.258,
    moved:false,round:false,shifts:new Map(),points:[[0,0]],nextTap:0};
  }
  function followStroke(s,e){
@@ -4461,11 +4635,15 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   s.distance+=d;s.lastX=x;s.lastY=y;
   s.vx=dx/d;s.vy=dy/d;
   s.points.push([x,y]);
-  if(s.points.length>64)s.points.shift();
+  if(s.points.length>72)s.points.shift();
   const dist=Math.hypot(x,y);
-  // 壳上起手时，弧线和明显的往返都能转为整盘翻动。直拖留给配对。
-  if(s.distance>=Math.max(46,s.limit*1.7)&&
-    (dist<s.distance*.52||dist<s.distance*.85&&Math.abs(s.area)>.15*s.distance*s.distance))s.round=true;
+  s.maxDisplacement=Math.max(s.maxDisplacement,dist);
+  s.minX=Math.min(x,s.minX);s.maxX=Math.max(x,s.maxX);
+  s.minY=Math.min(y,s.minY);s.maxY=Math.max(y,s.maxY);
+  // 长度、双向跨度、回到起点附近和有向面积同时成立。直滑、折返划线或半弧都不算。
+  const short=Math.min(s.maxX-s.minX,s.maxY-s.minY);
+  if(!s.round&&short>=s.diameter&&s.distance>=s.diameter*2.85&&
+     dist<=s.maxDisplacement*.54&&Math.abs(s.area)>.103*s.distance*s.distance)s.round=true;
   return true;
  }
  // 沿每一小段手势卷动，指尖推开近处的壳，圆周运动会带起周围的壳。已入窝的仁留在窝里。
@@ -4509,11 +4687,12 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
    }
   }
  }
- function liftStroke(s,loop=false){
+ function liftStroke(s){
+  let loop=false;
   const dist=Math.hypot(s.lastX,s.lastY);
-  if((dist<s.limit&&!s.moved&&!s.round)||shuf.disabled)return;
+  if(!s.round||shuf.disabled)return;
   if(!s.moved){
-   s.moved=true;shuf.classList.add('stirring');
+   s.moved=true;loop=true;shuf.classList.add('stirring');
    if(!minimal){
     s.trail=svg('svg',{id:'hs-wake','aria-hidden':true,fill:'none','stroke-linecap':'round'},table);
     s.shadow=svg('path',{stroke:'#984716','stroke-width':5,opacity:.26},s.trail);
@@ -4550,7 +4729,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   s.shadow.setAttribute('d',path);s.light.setAttribute('d',path);
   s.dot.setAttribute('cx',x+s.lastX);s.dot.setAttribute('cy',y+s.lastY);
  }
- function stop(){
+ function stop(joining=false){
   if(sweep){
    const {id,shifts,trail,holder=tiles}=sweep;
    if(sweep.group){bed.removeAttribute('transform');tiles.style.removeProperty('transform')}
@@ -4563,9 +4742,20 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
    if(holder.hasPointerCapture(id))holder.releasePointerCapture(id);
   }
   if(!held)return;
-  const {el,id}=held;
+  const {el,id,holder,park,key}=held;
+  if(park&&!joining){
+   const old=new Map([...parts].map(([k])=>[k,slotOf(k)]));
+   chipScale=park.scale;
+   for(const [k,base] of park.bases)parts.get(k).base=base;
+   setChipSlots();
+   for(const [k,p] of old){
+    const end=slotOf(k);
+    if(k!==key&&(Math.hypot(end.x-p.x,end.y-p.y)>.1||p.lean!==end.lean))spring(k,{...p,angle:p.lean});
+   }
+  }
+  clearTimeout(held.dwell);clearStitch(held);
   held=null;el.classList.remove('hs-drag','hs-down','hs-magnet');el.style.removeProperty('transform');
-  if(el.hasPointerCapture(id))el.releasePointerCapture(id);
+  if(holder.hasPointerCapture(id))holder.releasePointerCapture(id);
   partner=null;
  }
  // 松手时读取吸附过渡的当前姿态，合壳由指下接着动。
@@ -4577,24 +4767,29 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
  tiles.addEventListener('pointermove',e=>{
   if(sweep?.id===e.pointerId){if(followStroke(sweep,e))liftStroke(sweep);return}
   if(!held||held.id!==e.pointerId)return;
-  const {key,el,stroke}=held;
-  if(stroke&&!shuf.disabled&&followStroke(stroke,e)&&stroke.round){
-   el.classList.remove('hs-drag','hs-down','hs-magnet');el.style.removeProperty('transform');
-   stroke.holder=el;sweep=stroke;held=active=partner=lit=null;
-   refresh();liftStroke(sweep,true);return;
-  }
+  const {key,el}=held;
   let dx=e.clientX-held.x,dy=e.clientY-held.y;
-  if(!held.moved&&Math.hypot(dx,dy)<(scene===5&&e.pointerType==='touch'?10:5))return;
+  if(!held.moved&&Math.hypot(dx,dy)<(held.touch?11:5))return;
   if(!held.moved){
    held.moved=true;active=key;if(!highlighted(key))lit=null;el.classList.add('hs-drag');refresh();
   }
-  const hit=over(e,key),p=slotOf(key);
+  const hit=underFinger(held,e),p=slotOf(key);
+  if(held.chain)queueJoin(held,hit,e);
   let angle=p.lean;
   if(hit!==partner){
    partner=hit;refresh();
    if(hit)foley('touch',pan(slotOf(hit)));
   }
-  // 所有候选壳均可贴边，不用手感提前泄露正确答案。
+  if(held.chain){
+   const fit=held.fit;
+   el.classList.toggle('hs-magnet',!!fit);
+   if(!fit){carryChip(held,dx,dy,angle);return}
+   angle+=shortest(angleOf(slotOf(hit))-angleOf(p));
+   dx=fit.x-p.x*table.clientWidth/W;dy=fit.y-p.y*table.clientHeight/H;
+   el.style.transform='translate(-50%,-50%) translate('+dx+'px,'+dy+'px) rotate('+angle+'deg) scale('+fit.size+')';
+   return;
+  }
+  // 其余玩法仍可以对任意两片试合。
   if(hit){
    const t=slotOf(hit);
    const [u,v]=usesPieces()?chipOffset(chipOf(key),chipOf(hit),4).map(a=>a*sz/100):[0,seamSide(key,t)*sz*.69];
@@ -4602,52 +4797,52 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
    dx=(t.x+t.c*u-t.s*v-p.x)*table.clientWidth/W;
    dy=(t.y+t.s*u+t.c*v-p.y)*table.clientHeight/H;
   }
-  if(stroke&&!hit&&Math.hypot(dx,dy)>=stroke.limit*1.8&&!usesPieces()&&!stroke.preview){
-   stroke.preview=true;prompt('松手翻动','拖到另一瓣上可以试合');
-  }else if(stroke?.preview&&(hit||Math.hypot(dx,dy)<stroke.limit*1.8)){
-   stroke.preview=false;if(!hit)refresh();
-  }
   el.classList.toggle('hs-magnet',!!hit);
   el.style.transform='translate(-50%,-50%) translate('+dx+'px,'+dy+'px) rotate('+angle+'deg)';
  });
  tiles.addEventListener('pointerup',e=>{
   if(sweep?.id===e.pointerId){
-   const s=sweep,dx=e.clientX-s.x,dy=e.clientY-s.y,dist=Math.hypot(dx,dy);
+   const s=sweep;
+   followStroke(s,e);
    stop();
    if(!playable())return;
-   if((s.moved||s.round||dist>=s.limit)&&!shuf.disabled){
-    reshuffle({x:s.vx??dx/dist,y:s.vy??dy/dist,shifts:s.shifts,group:s.group});
-   }else if(!s.moved&&dist<8){
+   if(s.round&&!shuf.disabled){
+    reshuffle({x:s.vx,y:s.vy,shifts:s.shifts,group:s.group});
+   }else if(s.maxDisplacement<(e.pointerType==='touch'?11:7)){
     if(s.near&&onDish(s.near)){
      if(!active||active===s.near)foley('lift',pan(slotOf(s.near)));
      selectPiece(s.near);
     }else{active=partner=lit=null;refresh()}
-   }else refresh();
+   }
    return;
   }
   if(!held||held.id!==e.pointerId)return;
-  const {key,moved,el,stroke}=held;
-  if(stroke)followStroke(stroke,e);
-  const dx=e.clientX-held.x,dy=e.clientY-held.y,dist=Math.hypot(dx,dy);
-  const far=stroke&&!usesPieces()&&dist>=stroke.limit*1.8;
-  const target=moved||far?over(e,key):null,from=moved?handPose(el,key):null;
-  stop();
-  if(stroke&&!shuf.disabled&&!usesPieces()&&(stroke.round||far&&!target)){
-   // 直划到盘面空白处也可翻动。从手指放开的位置落盘，避免先弹回原位。
-   const item=parts.get(key);
-   if(!item||!playable())return;
-   const shifts=new Map([[item,{x:dx,y:dy,x0:0,y0:0,angle:0}]]);
-   reshuffle({x:stroke.vx||0,y:stroke.vy||0,shifts});return;
-  }
-  if(!moved&&!far)selectPiece(key);else if(target)attempt(key,target,from);
-  else{spring(key,from);foley('touch',pan(slotOf(key)),minimal?0:.153);refresh()}
+  const {key,moved,el,links}=held;
+  const dist=Math.hypot(e.clientX-held.x,e.clientY-held.y);
+  const dragged=moved||dist>=(held.touch?11:5);
+  const target=dragged?underFinger(held,e):null,from=moved?handPose(el,key):null;
+  stop(held.chain&&target&&connects(chipOf(key),chipOf(target)));
+  if(!dragged)selectPiece(key);
+  else if(target)attempt(key,target,from,links);
+  else{active=lit=null;spring(key,from);foley('touch',pan(slotOf(key)),minimal?0:.153);refresh()}
  });
  for(const k of ['lostpointercapture','pointercancel'])tiles.addEventListener(k,e=>{
-  if(held?.id===e.pointerId||sweep?.id===e.pointerId){stop();refresh()}
+  if(held?.id===e.pointerId||sweep?.id===e.pointerId){abortGesture()}
  });
- window.addEventListener('blur',()=>{if(held||sweep){stop();refresh()}});
+ function abortGesture(){
+  if(!held&&!sweep)return;
+  if(held?.moved)active=lit=null;
+  stop();refresh();
+ }
+ window.addEventListener('blur',abortGesture);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)abortGesture()});
+ root.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'&&!e.isPrimary)abortGesture();
+ },true);
  tiles.addEventListener('pointerdown',e=>{
   if(held||sweep||!e.isPrimary||e.button!==0||!playable())return;
+  // 轻点正在裂开的整颗只会让它提前散落，不能选中还没显示的碎片。
+  if(tiles.style.opacity==='0'){e.preventDefault();settle();return}
   // 连续滑动时先按正在显示的轮廓命中，再停下动画。不能让尚未落下的壳抢走空白处的手势。
   const moving=!usesPieces()&&landing.size>0;
   let front;
@@ -5033,7 +5228,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   else if(left<=0)prompt('盘子满了','下一瓣落地前，快合一对');
   else if(left<=4)prompt('只剩 '+left+' 个空位','点露出的边缘，把壳提起来');
   else if(scored)prompt(rain.score%5===0&&rain.score<=20?'加速到第 '+level+' 档':'腾出了两个空位','已合 '+rain.score+' 对 · 最高 '+best.rain+' 对');
-  else if(!rain.score&&rain.arrivals<=6)prompt('先找两瓣双窝空壳','沿盘边划过，松手翻动');
+  else if(!rain.score&&rain.arrivals<=6)prompt('先找两瓣双窝空壳','从空白处画大圈翻动');
   else prompt('第 '+level+' 档 · 最高 '+best.rain+' 对',level===5?'已到最快，稳住节奏':'再合 '+(5-rain.score%5)+' 对加速');
  }
  function scorePair(id){
@@ -5335,10 +5530,11 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   if(steps())book.pending[no].segment=segment;
   if(isSeat())book.pending[no].seats=seats.where.slice();
   else if(usesPieces()&&!isBag()){
-   book.pending[no].chipScale=chipScale;
+   book.pending[no].chipScale=held?.park?.scale??chipScale;
    if(isCoat())book.pending[no].husk=true;
+   if(leg().chips)book.pending[no].bestRun=bestRun;
    book.pending[no].chipPositions=pool.map(id=>{
-    const {x,y,lean,z}=parts.get(id).base;return [x,y,lean,z];
+    const {x,y,lean,z}=held?.park?.bases.get(id)??parts.get(id).base;return [x,y,lean,z];
    });
   }
   storeBook();
@@ -5401,7 +5597,11 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   root.dataset.stage=no;
   root.toggleAttribute('data-combo',!!spec.combo);
   const trail=q('#hs-trail');
-  trail.replaceChildren();
+  trail.replaceChildren();trail.removeAttribute('aria-label');
+  root.toggleAttribute('data-seams',!!spec.chips&&!spec.combo);
+  if(spec.chips&&!spec.combo){
+   for(let j=0;j<n*(waistTask()?2:3);j++)trail.append(document.createElement('i'));
+  }
   if(spec.combo){
    for(const [j,s] of steps().entries()){
     const mark=document.createElement('i');
@@ -5455,6 +5655,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   paintPositions();refresh();
   if(phase!=='live')gateFor(phase);
   if(!state&&phase==='live')save();
+  if(!state&&no==='01'&&!minimal){crackOpen();foley('crisp',0,.19);foley('scatter',0,.31)}
  }
  bulb.onclick=()=>{
   if(held||sweep||!playable()||bulb.disabled)return;
@@ -5599,7 +5800,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   flipMotion(from,dir);
   foley(minimal?'scatter':'flip');save();
   const tip=usesPieces()?q('#hs-desc').textContent:'找找刚翻上来的壳';
-  prompt(usesPieces()?'已翻动':'翻动了 '+loadCount()+' 瓣',dir.auto&&!usesPieces()?'在盘里来回划，也能翻动':tip);
+  prompt(usesPieces()?'已翻动':'翻动了 '+loadCount()+' 瓣',dir.auto&&!usesPieces()?'也可以从空白处画大圈':tip);
  }
  shuf.onclick=()=>{
   if(!playable()||shuf.disabled)return;
@@ -5704,7 +5905,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   const resume=scene===5?null:pending(id);
   const seed=isDaily()?today():resume?.itemSeed||(scene===4&&book.pairSeed)||freshSeed();
   begin(seed,resume);
-  if(!resume&&manual&&phase==='live'){toss();foley('scatter')}
+  if(!resume&&manual&&phase==='live'&&levels[id].no!=='01'){toss();foley('scatter')}
   if(manual)setHash(levels[id].no);
  }
  function followRoute(){
@@ -5719,7 +5920,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
  }
  function fresh(){
   prime();begin(isDaily()?today():freshSeed());
-  if(phase==='live'){toss();foley('scatter')}
+  if(phase==='live'&&levels[scene].no!=='01'){toss();foley('scatter')}
  }
  for(const id of pathIds){
   const spec=levels[id],button=document.createElement('button');
@@ -5842,7 +6043,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
  }
  function openKit(){
   if(sheet.open)return;
-  if(held||sweep){stop();refresh()}
+  abortGesture();
   prime();
   packResume=false;
   if(root.dataset.screen==='play'&&phase==='live'){
@@ -5910,7 +6111,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
  const cover=Math.floor(Math.random()*6);
  for(const el of root.querySelectorAll('[data-cover]'))el.setAttribute('href','#pt-'+el.dataset.cover+cover);
  followRoute();
- new ResizeObserver(()=>{finishFlips();if(held||sweep){stop();refresh()}paintPositions()}).observe(table);
+ new ResizeObserver(()=>{finishFlips();abortGesture();paintPositions()}).observe(table);
 })();
 </script>
 </div>
