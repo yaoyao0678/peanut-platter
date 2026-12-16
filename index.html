@@ -838,6 +838,79 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
 #half-shells .hs-tiles .hs-shard.locking{--line:#18674b;transition:transform 85ms ease-out}
 #half-shells .hs-tiles .hs-shard.locking>svg{filter:drop-shadow(0 0 3px #eeae43) drop-shadow(0 2px 2px #78492561)}
 #half-shells .hs-tiles .hs-shard .hs-stitch{pointer-events:none;stroke-linecap:round;stroke-linejoin:round}
+/* 手机盘面直接分配安全区域剩余的空间，操作提示和导航始终在盘外。 */
+body{
+ --safe-h:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+}
+@supports(height:100dvh){
+ body{--safe-h:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+}
+@media(min-width:280px) and (max-width:660px) and (min-height:430px) and (max-aspect-ratio:9/10){
+ body #half-shells[data-screen=play]{
+  --phone-board:portrait;--bar:48px;--dock:104px;
+  width:100%;height:var(--safe-h);display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:var(--bar) minmax(0,1fr) var(--dock);
+  border-radius:0;box-shadow:none;
+ }
+ body #half-shells[data-screen=play] .hs-head{padding:0 6px 0 10px;gap:3px}
+ body #half-shells[data-screen=play] .hs-head .hs-name{flex:1 1 auto;min-width:0;column-gap:clamp(3px,1.1cqw,7px);flex-wrap:nowrap}
+ body #half-shells[data-screen=play] .hs-head #hs-level-title{font-size:clamp(12px,3.5cqw,17px);letter-spacing:0;overflow:hidden;text-overflow:ellipsis}
+ body #half-shells[data-screen=play] .hs-head .hs-tally{--bw:clamp(28px,8cqw,38px);column-gap:3px;flex:none}
+ body #half-shells[data-screen=play] .hs-head :is(#hs-clock,#hs-meter){flex:none}
+ body #half-shells[data-screen=play] .hs-head .hs-tools{gap:0;flex:none}
+ body #half-shells[data-screen=play] .hs-head .hs-tools button{
+  min-width:clamp(36px,11cqw,46px);padding:0 3px;min-height:44px
+ }
+ body #half-shells[data-screen=play] .hs-table{height:100%;aspect-ratio:auto;min-height:0}
+ body #half-shells[data-screen=play] .hs-foot{
+  display:grid;grid-template-rows:minmax(0,1fr) 44px;grid-template-columns:minmax(0,1fr);
+  padding:0 9px 7px;gap:1px;align-items:center
+ }
+ body #half-shells[data-screen=play] .hs-foot .hs-panel{min-height:0;gap:9px}
+ body #half-shells[data-screen=play] .hs-panel output{line-height:1.32;min-width:0}
+ body #half-shells[data-screen=play] .hs-panel strong{line-height:1.38}
+ body #half-shells[data-screen=play] .hs-panel #hs-view{width:clamp(70px,22cqw,94px)}
+ body #half-shells[data-screen=play] .ps-actions button{height:44px}
+ body #half-shells[data-screen=play] .hs-display{padding-bottom:8%}
+ body #half-shells[data-screen=play] #hs-duel{top:1.3%}
+ body #half-shells[data-screen=play] #pk-toast{top:1.5%}
+}
+@media(min-width:280px) and (max-width:660px) and (min-height:430px) and (max-aspect-ratio:9/10) and (max-height:650px){
+ body #half-shells[data-screen=play]{--bar:44px;--dock:92px}
+ body #half-shells[data-screen=play] .hs-foot{grid-template-rows:minmax(0,1fr) 40px;padding:0 7px 4px}
+ body #half-shells[data-screen=play] .ps-actions button{height:40px}
+ body #half-shells[data-screen=play] .hs-panel #hs-view{width:74px}
+ body #half-shells[data-screen=play] .hs-panel output{font-size:12px;line-height:1.22}
+ body #half-shells[data-screen=play] .hs-panel strong{font-size:13px;line-height:1.25}
+}
+@media(min-width:280px) and (max-width:460px) and (min-height:430px) and (max-aspect-ratio:9/10){
+ body #half-shells[data-screen=play] #hs-load-label{display:none}
+ body #half-shells[data-screen=play] #hs-meter{min-width:43px;justify-content:center}
+}
+@media(min-width:280px) and (max-width:376px) and (min-height:430px) and (max-aspect-ratio:9/10){
+ body #half-shells[data-screen=play] .hs-name:has(#hs-clock:not([hidden])) #hs-level-title{font-size:0}
+ @media(min-width:320px){body #half-shells[data-screen=play] .hs-name:has(#hs-clock:not([hidden])) #hs-level-title{display:block}}
+ body #half-shells[data-screen=play] .hs-name:has(#hs-clock:not([hidden])) #hs-level-title::before{content:attr(data-short);font-size:13px}
+}
+@media(min-width:280px) and (max-width:365px) and (min-height:430px) and (max-aspect-ratio:9/10){
+ body #half-shells[data-screen=play] .hs-head{padding:0 3px 0 6px;column-gap:2px}
+ body #half-shells[data-screen=play] .hs-head .hs-name{column-gap:4px}
+ body #half-shells[data-screen=play][data-mode="5"] .hs-head #hs-level-title{display:none}
+ body #half-shells[data-screen=play][data-mode="5"] #hs-rhythm{flex:1.6;min-width:0;font-size:10.8px;line-height:1.35}
+ body #half-shells[data-screen=play][data-mode="5"] #hs-rhythm b{font-size:11px}
+ body #half-shells[data-screen=play] .hs-foot .hs-panel{gap:6px}
+}
+@media(min-width:510px) and (min-height:276px) and (max-height:560px) and (min-aspect-ratio:6/5){
+ body #half-shells[data-screen=play]{
+  --phone-board:landscape;--rail:clamp(142px,19vw,162px);
+  width:100%;height:var(--safe-h);grid-template-columns:minmax(0,1fr) var(--rail);border-radius:0;box-shadow:none
+ }
+ body #half-shells[data-screen=play] .hs-table{height:100%;aspect-ratio:auto;min-height:0}
+ body #half-shells[data-screen=play] .hs-head .hs-tools{gap:0;width:100%;justify-content:center}
+ body #half-shells[data-screen=play] .hs-head .hs-tools button{padding:0;min-width:0;flex:1;max-width:46px}
+ body #half-shells[data-screen=play] .hs-foot{align-self:stretch;justify-content:space-evenly}
+ body #half-shells[data-screen=play] .hs-panel{justify-content:center}
+}
 </style>
 <svg class="hs-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 
@@ -2319,7 +2392,9 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
  }
  function paintBed(){
   bed.replaceChildren();
-  const group=svg('g',{transform:(portrait?'rotate(90) scale(.88 .94) ':'')+
+  const orient=phone?(portrait?'rotate(90) ':'')+'scale('+chipFactor()+' '+across()+') ':
+   portrait?'rotate(90) scale(.88 .94) ':'';
+  const group=svg('g',{transform:orient+
     move(0,0,2*chipScale,husk.angle)},bed);
   const {x,y,sx,sy}=husk.wall;
   use('hs-n0W',group,'translate('+x+' '+y+') scale('+sx+' '+sy+')');
@@ -3007,11 +3082,20 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   return null;
  }
  // 摆盘使用横盘坐标，竖屏时整盘转向。每次接上新片只推开附近挡住的壳。
- const chipFactor=()=>portrait?.88:1;
+ // 横纵屏共享同一份原盘数据。只在显示和拾取时使用实际屏幕对应的倍率。
+ let phone=false;
+ const chamber=()=>portrait?Math.min(1.06,H/488,W/302):Math.min(1.075,W/529,H/288);
+ const chipFactor=()=>phone?chamber():portrait?.88:1;
+ const across=()=>{
+  if(!phone)return 1;
+  // 壳内的仁和凹窝锁定比例，避免拉宽后错位。
+  if((isSeat()&&!atHome())||isCoat())return chamber();
+  return Math.max(chamber(),Math.min(1.15,(portrait?W:H)/313));
+ };
  function chipPose(item){
   if(trial&&item.chip.id===trial.key)return coatPose(item);
   const p=item.base,lean=p.lean+(portrait?90:0),r=lean*Math.PI/180;
-  return {id:item.chip.id,lean,x:portrait?-p.y:p.x,y:portrait?p.x*.88:p.y,
+  return {id:item.chip.id,lean,x:portrait?-p.y*across():p.x*chipFactor(),y:portrait?p.x*chipFactor():p.y*across(),
    c:Math.cos(r),s:Math.sin(r),reverse:false,z:p.z};
  }
  function setChipSlots(){
@@ -3642,13 +3726,14 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   const spread=profiles(),grade=n-3;
   const base=scene===3?(portrait?40:43):(portrait?[73,64,57,52,48,45]:[80,70,63,57,53,49])[grade];
   const rx=portrait?132:242,ry=portrait?202:120;
+  const end=phone?(portrait?188:220):null;
   const limit=axes.map(([u,v],k)=>{
    const oval=Math.hypot(rx*u,ry*v)-2.6;
-   return portrait&&k===10?147:!portrait&&k===0?181:oval;
+   return portrait&&k===10?(end||147):!portrait&&k===0?(end||181):oval;
   });
   // 先在盘里试几个自由落点。找得到够用的空隙就停，保留疏密变化。
   for(let trial=0;trial<18;trial++){
-   sz=base*Math.pow(.958,Math.floor(trial/3));
+   sz=base*(phone?1.11:1)*Math.pow(.958,Math.floor(trial/3));
    const gap=Math.max(5.9,sz*.126);
    const set=mix(spread.slice());
    for(let i=0;i<set.length;i++){
@@ -3757,12 +3842,13 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   }
   for(const p of lower)group([p]);
   const rx=portrait?132:242,ry=portrait?202:120;
+  const end=phone?(portrait?188:220):null;
   const limits=axes.map(([u,v],k)=>Math.min(Math.hypot(rx*u,ry*v)-3,
-    portrait&&k===10?149:!portrait&&k===0?184:Infinity));
+    portrait&&k===10?(end||149):!portrait&&k===0?(end||184):Infinity));
   const start=scene===21?(portrait?53:59)+Math.min(12,16-spread.length):
    (portrait?69:76)+Math.min(5,(10-spread.length)*.75);
   for(let trial=0;;trial++){
-   sz=start*Math.pow(.96,Math.floor(trial/2));
+   sz=start*(phone?1.08:1)*Math.pow(.96,Math.floor(trial/2));
    const gap=sz*.055;
    const placed=[];
    for(const g of mix(groups.slice())){
@@ -3870,9 +3956,9 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   return {cells};
  }
  function projectSpread(){
-  const {kind,cells,base}=utensil,scale=portrait?.89:1;
+  const {kind,cells,base}=utensil,scale=phone?Math.min(pileFactor(),(portrait?H:W)/540):portrait?.89:1;
   const factor=.68;
-  sz=kind==='sieve'?100*utensil.scale*scale:base.get(W).size*factor;
+  sz=kind==='sieve'?100*utensil.scale*scale:base.get(windowKey()).size*factor;
   const free=cells.filter(c=>!c.owner||!parts.has(c.owner.el.dataset.piece)||parts.get(c.owner.el.dataset.piece)!==c.owner);
   for(const [id,item] of parts){
    if(item.falling)continue;
@@ -3906,7 +3992,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   utensil=next;
   updateKit();
   if(!next&&scene!==5){
-   const normal=old.base.get(W);
+   const normal=old.base.get(windowKey());
    slots=normal.slots;sz=normal.size;
   }
   paintPositions();
@@ -3940,9 +4026,24 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   return true;
  }
  document.addEventListener('visibilitychange',()=>{if(utensil)utensil.stamp=performance.now()});
+ const windowKey=()=>phone?(portrait?'p':'l')+Math.round(W)+'x'+Math.round(H):W;
  function shellLayout(){
-  if(scene===6||scene===21)return lightPile();
   if(scene===4||isDaily())return densePile();
+  const spread=looseLayout();
+  if(phone){
+   const k=Math.min(1.08,(portrait?H:W)/(portrait?450:525),(portrait?W:H)/(portrait?315:308));
+   const wide=Math.max(k,Math.min(1.21,(portrait?W:H)/316));
+   const long=Math.max(k,Math.min(1.31,(portrait?H:W)/(portrait?467:538)));
+   for(const p of spread){
+    p.x*=portrait?wide:long;
+    p.y*=portrait?long:wide;
+   }
+   sz*=k;
+  }
+  return spread;
+ }
+ function looseLayout(){
+  if(scene===6||scene===21)return lightPile();
   if(scene!==3&&scene!==14)return scatter();
   // 错腰与满盘叠壳先分布落点，随后收拢、放大，再按每瓣露出的空间安排上下层。
   let chosen,room=-1,size;
@@ -3952,6 +4053,10 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
    const growth=scene===14?1.11+.30*density:1.16+.41*density;
    sz=Math.min(portrait?65:71,sz*growth);
    for(const p of spread){p.x*=1-.13*density;p.y*=1-.13*density}
+   if(phone)for(const p of spread){
+    const edge=(v,k,r)=>Math.min(r-p.hull[k][1]*sz*1.07,Math.max(-r-p.hull[k][0]*sz*1.07,v));
+    p.x=edge(p.x,0,portrait?139:244);p.y=edge(p.y,10,portrait?207:132);
+   }
    const free=stackLayers(spread);
    if(free>room){chosen=spread;room=free;size=sz}
    if(room>=7)break;
@@ -3988,11 +4093,20 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
  }
  function paintPositions(shuffled=false){
   if(root.dataset.screen!=="play")return;
-  const box=table.getBoundingClientRect();portrait=box.width<box.height;
-  [W,H]=portrait?[364,510]:[640,364];
+  const box=table.getBoundingClientRect();
+  const fit=getComputedStyle(root).getPropertyValue('--phone-board').trim();
+  phone=!!fit&&box.width>0&&box.height>0;
+  portrait=phone?fit==='portrait':box.width<box.height;
+  // SVG、旋转后的壳、手指和入篮动画都用同一把尺子。可用高度包含浏览器地址栏的变化。
+  if(phone){
+   const scale=portrait?Math.min(box.width/316,box.height/412):Math.min(box.width/518,box.height/313);
+   W=box.width/scale;H=box.height/scale;
+  }else [W,H]=portrait?[364,510]:[640,364];
   for(const s of [fx,q('.hs-surface')])s.setAttribute('viewBox',[-W/2,-H/2,W,H].join(' '));
   q('#hs-tabletop').setAttribute('transform','translate('+(-W/2)+' '+(-H/2)+') scale('+(W/640)+' '+(H/364)+')');
-  q('#hs-china').setAttribute('transform',portrait?'rotate(90) scale(.8 1.05)':'');
+  const china=phone?(portrait?'rotate(90) ':'')+'scale('+((portrait?H:W)*.945/560)+' '+((portrait?W:H)*.967/300)+')':
+   portrait?'rotate(90) scale(.8 1.05)':'';
+  q('#hs-china').setAttribute('transform',china);
   if(usesPieces()){
    if(isBag())bagPositions();else if(!chipScale)chipLayout();
    setChipSlots();
@@ -4000,15 +4114,15 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
    return;
   }
   if(scene===5)projectRain();
-  else if(layoutSeed+'-'+W!==layoutKey){
+  else if(layoutSeed+'-'+windowKey()!==layoutKey){
    slots=shuffled?changedShellLayout():shellLayout();
-   layoutKey=layoutSeed+'-'+W;
+   layoutKey=layoutSeed+'-'+windowKey();
    slots.forEach((slot,i)=>{const part=parts.get(slot.id);if(part)part.slot=i});
   }
   if(utensil){
    const base=utensil.base;
-   if(scene===5||!base.has(W))base.set(W,{slots,size:sz});
-   slots=base.get(W).slots.slice();
+   if(scene===5||!base.has(windowKey()))base.set(windowKey(),{slots,size:sz});
+   slots=base.get(windowKey()).slots.slice();
    projectSpread();
   }
   for(const item of parts.values()){
@@ -4020,7 +4134,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
    item.svg.lastElementChild.setAttribute('transform','scale('+(reverse?-1:1)+' '+((id[1]==='L'?1:-1)*(reverse?-1:1))+')');
    el.style.left=(50+x*100/W)+'%';el.style.top=(50+y*100/H)+'%';el.style.setProperty('--lean',lean+'deg');
    const width=shape(id).cups.reduce((sum,cup)=>sum+cup[0],9);
-   const size=item.falling?100*pileScale*(portrait?.89:1):sz;
+   const size=item.falling?100*pileScale*pileFactor():sz;
    const bw=size*(width-8)/100,bh=size*.66;
    el.style.width=(bw*100/W)+'%';el.style.height=(bh*100/H)+'%';
    item.svg.style.width=(size*1.46/bw*100)+'%';
@@ -5257,9 +5371,11 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
  }
  // 第 23 关与花生雨共用横盘坐标。转屏时整堆旋转，层次和可拿取的位置不变。
  const pileScale=.72;
+ // 落雨、密堆、起落中的壳共用等比投影。保留遮挡层次、凹窝露出面积和落点。
+ const pileFactor=()=>phone?Math.min(1.08,(portrait?H:W)/497,(portrait?W:H)/302):portrait?.89:1;
  function stackedSlot(p,id,z,k){
   const a=p.rotation+(portrait?90:0),lean=(a+90)%180-90;
-  return {id,x:portrait?-p.y*k:p.x,y:portrait?p.x*k:p.y,lean,
+  return {id,x:(portrait?-p.y:p.x)*k,y:(portrait?p.x:p.y)*k,lean,
     c:portrait?-p.s:p.c,s:portrait?p.c:p.s,reverse:Math.round((a-lean)/180)%2!==0,z};
  }
  // 先挑出在所有壳下面仍露着一个窝的壳，逐层往上排。另一瓣被选中后会浮起、放大，
@@ -5297,7 +5413,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
  }
  function densePile(){
   field=layoutSeed;
-  const k=portrait?.89:1;
+  const k=pileFactor();
   sz=100*pileScale*k;
   // 用固定的随机序列重排过于拥挤的盘子，换设备、转屏、重新挑战仍得到同样的堆叠。
   let chosen,room=-1;
@@ -5312,7 +5428,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
   return chosen.map((p,i)=>stackedSlot(p,p.id,i+1,k));
  }
  function projectRain(){
-  const k=portrait?.89:1;
+  const k=pileFactor();
   sz=100*pileScale*k;slots=[];
   for(const [id,item] of parts){
    item.slot=slots.length;
@@ -5479,7 +5595,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
    const f=item.falling;
    if(!f)continue;
    const age=time-f.at,p=slots[item.slot],el=item.el;
-   const airSize=100*pileScale*(portrait?.89:1);
+   const airSize=100*pileScale*pileFactor();
    const height=H/2+p.y+airSize*1.15,fallTime=minimal?0:Math.sqrt(height/1130)*1000/f.speed;
    el.style.removeProperty('opacity');
    if(age>=fallTime){
@@ -5611,6 +5727,7 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
    trail.setAttribute('aria-label','第 '+(segment+1)+' 步，共 '+steps().length+' 步，'+spec.task);
   }
   q('#hs-level-title').textContent=scene===5||isDaily()?spec.name:no+' '+spec.name;
+  q('#hs-level-title').dataset.short=isDaily()?'每日':no+' 关';
   q('#hs-level-title').setAttribute('aria-label',scene===5?'花生雨， 无尽模式':isDaily()?dailyDate()+'每日一盘':'第 '+no+' 关，'+spec.name);
   q('#hs-pick').hidden=scene===5||isDaily();
   q('#hs-home span').textContent='首页';
