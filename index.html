@@ -17,7 +17,6 @@ body #half-shells{width:min(100%,1260px,calc((100dvh - 144px)*1.75));box-shadow:
  body #half-shells .hs-table{aspect-ratio:640/364}
  body #half-shells .hs-head{padding:1px 5px;gap:1px}
  body #half-shells .hs-head h2{font-size:15px}
- body #half-shells .hs-head .hs-tools button{min-width:32px}
  body #half-shells .hs-head .hs-tally{font-size:11px}
  body #half-shells .hs-foot{padding:1px 5px 3px;gap:1px}
  body #half-shells .hs-foot .hs-panel{min-height:49px}
@@ -32,9 +31,6 @@ body #half-shells{width:min(100%,1260px,calc((100dvh - 144px)*1.75));box-shadow:
  body #half-shells .hs-head .hs-name{gap:10px}
  body #half-shells .hs-head .hs-tally svg,body #half-shells .hs-head button span{display:none}
  body #half-shells .hs-head .hs-tools{gap:0}
- body #half-shells .hs-head #hs-shuffle span{display:inline;font-size:12px}
- body #half-shells .hs-head #hs-shuffle svg{display:none}
- body #half-shells .hs-head .hs-tools button{min-width:43px;padding:0;height:38px;min-height:38px}
  body #half-shells .hs-foot{grid-column:2;flex-direction:column;gap:5px;padding:3px 5px 6px}
  body #half-shells .hs-foot .hs-panel{flex-direction:column;text-align:center;gap:2px;min-height:0}
  body #half-shells .hs-foot output,body #half-shells .hs-foot strong{font-size:11px;line-height:1.45}
@@ -75,10 +71,6 @@ body #half-shells{width:min(100%,1260px,calc((100dvh - 144px)*1.75));box-shadow:
 #half-shells .hs-tally{gap:6px;font-size:14px;letter-spacing:.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
 #half-shells .hs-tally svg{width:36px;height:24px}
 #half-shells .hs-tools{gap:4px}
-#half-shells .hs-tools button{display:flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;min-width:42px;height:42px;border-radius:18px;font-size:13px;color:var(--leaf)}
-#half-shells .hs-tools button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
-#half-shells .hs-tools button[aria-pressed=true]{background:#f5e0a8;color:#855025}
-#half-shells #hs-sound[aria-pressed=true]{background:transparent;color:var(--leaf)}
 #half-shells #hs-sound[aria-pressed=false] .waves,#half-shells #hs-sound[aria-pressed=true] .slash{display:none}
 #half-shells .hs-table{position:relative;overflow:hidden;background:#c8d7b8;aspect-ratio:640/364;width:100%;touch-action:none;isolation:isolate}
 #half-shells .hs-surface,#half-shells .hs-tiles,#half-shells .hs-finish,#half-shells .hs-display{position:absolute;width:100%;height:100%;inset:0}
@@ -122,9 +114,7 @@ body #half-shells{width:min(100%,1260px,calc((100dvh - 144px)*1.75));box-shadow:
  #half-shells .hs-name{gap:10px}
 }
 @container(max-width:480px){
- #half-shells .hs-tools button span{display:none}
  #half-shells .hs-tools{gap:0}
- #half-shells .hs-tools button{min-width:42px;min-height:44px;padding:0}
  #half-shells .hs-table{aspect-ratio:364/510}
  #half-shells h2{font-size:18px;letter-spacing:.01em}
  #half-shells .hs-tally{gap:4px;font-size:13px}
@@ -132,14 +122,8 @@ body #half-shells{width:min(100%,1260px,calc((100dvh - 144px)*1.75));box-shadow:
  #half-shells .hs-panel #hs-view{width:115px}
  #half-shells .hs-display{padding-bottom:14%}
 }
-@container(min-width:315px) and (max-width:480px){
- #half-shells .hs-head #hs-shuffle{padding:0 3px;font-size:12px;gap:3px}
- #half-shells .hs-head #hs-shuffle span{display:inline}
- #half-shells .hs-head #hs-shuffle svg{width:17px}
-}
 @container(max-width:335px){
  #half-shells .hs-tally svg{display:none}
- #half-shells .hs-tools button{min-width:37px}
  #half-shells .hs-name{gap:6px}
  #half-shells .hs-panel #hs-view{width:94px}
  #half-shells .hs-panel{gap:6px}
@@ -149,7 +133,6 @@ body #half-shells{width:min(100%,1260px,calc((100dvh - 144px)*1.75));box-shadow:
 }
 @container(max-width:235px){
  #half-shells .hs-head h2{font-size:15px}
- #half-shells .hs-head .hs-tools button{min-width:32px}
 }
 #half-shells .hs-display #hs-more{color:var(--leaf);background:var(--ground);border:1.5px solid var(--leaf)}
 @container(max-width:400px){
@@ -190,20 +173,14 @@ body #half-shells{width:min(100%,1260px,calc((100dvh - 144px)*1.75));box-shadow:
 #half-shells #hs-gate #hs-retry[hidden]+#hs-start{min-width:140px}
 @container (max-width:600px){
  #half-shells:is([data-mode="1"],[data-mode="4"],[data-mode="18"],[data-mode="21"],[data-mode="25"],[data-mode="5"]) .hs-name{gap:8px}
- #half-shells:is([data-mode="1"],[data-mode="4"],[data-mode="18"],[data-mode="21"],[data-mode="25"],[data-mode="5"]) .hs-tally svg,#half-shells:is([data-mode="1"],[data-mode="4"],[data-mode="18"],[data-mode="21"],[data-mode="25"],[data-mode="5"]) .hs-head #hs-shuffle span{display:none}
- #half-shells:is([data-mode="1"],[data-mode="4"],[data-mode="18"],[data-mode="21"],[data-mode="25"],[data-mode="5"]) .hs-head .hs-tools button{min-width:37px;padding:0}
  #half-shells #hs-clock{font-size:14px}
  #half-shells #hs-gate section{padding:16px}
 }
 @container (max-width:310px){
  #half-shells:is([data-mode="1"],[data-mode="4"],[data-mode="18"],[data-mode="21"],[data-mode="25"],[data-mode="5"]) .hs-head h2{display:none}
- #half-shells:is([data-mode="1"],[data-mode="4"],[data-mode="18"],[data-mode="21"],[data-mode="25"],[data-mode="5"]) .hs-head .hs-tools button{min-width:31px}
  #half-shells #hs-gate button{font-size:12px;padding:0 10px}
 }
 @media(max-height:560px) and (min-aspect-ratio:6/5){
- body #half-shells:is([data-mode="1"],[data-mode="4"],[data-mode="18"],[data-mode="21"],[data-mode="25"],[data-mode="5"]) .hs-head .hs-tools button{min-width:36px}
- body #half-shells:is([data-mode="1"],[data-mode="4"],[data-mode="18"],[data-mode="21"],[data-mode="25"],[data-mode="5"]) .hs-head #hs-shuffle span{display:none}
- body #half-shells:is([data-mode="1"],[data-mode="4"],[data-mode="18"],[data-mode="21"],[data-mode="25"],[data-mode="5"]) .hs-head #hs-shuffle svg{display:block}
  body #half-shells .hs-head #hs-clock{font-size:13px}
  body #half-shells .hs-panel #hs-view{width:94px}
  body #half-shells .hs-display button{padding:0 10px}
@@ -218,7 +195,6 @@ body #half-shells{width:min(100%,1260px,calc((100dvh - 144px)*1.75));box-shadow:
 #half-shells .hs-tiles button:disabled{pointer-events:none;opacity:1}
 #half-shells .hs-tiles button.hs-over{z-index:68}
 @container (max-width:310px){
- body #half-shells .hs-head .hs-tools button{min-width:32px}
  body #half-shells .hs-head h2{font-size:15px}
  body #half-shells #hs-gate section{padding:7px 6px;max-width:96%;border-radius:14px}
  body #half-shells #hs-gate svg{display:none}
@@ -266,7 +242,6 @@ body #half-shells{width:min(100%,1260px,calc((100dvh - 144px)*1.75));box-shadow:
  #half-shells .hs-head{gap:3px}
  #half-shells[data-mode="5"] #hs-load-label{display:none}
  #half-shells #hs-meter{min-width:43px;justify-content:center}
- #half-shells[data-mode="5"] .hs-head .hs-tools button{min-width:29px}
  #half-shells[data-mode="5"] .hs-tally{font-size:11px}
  #half-shells #hs-gate #hs-record{font-size:11px}
 }
@@ -274,7 +249,6 @@ body #half-shells{width:min(100%,1260px,calc((100dvh - 144px)*1.75));box-shadow:
  #half-shells #hs-gate #hs-record{margin-bottom:5px}
  #half-shells #hs-meter{min-width:39px}
  #half-shells #hs-load{font-size:11px}
- #half-shells[data-mode="5"] .hs-head .hs-tools button{min-width:27px}
 }
 @media(max-height:560px) and (min-aspect-ratio:6/5){
  body #half-shells[data-mode="5"] .hs-head .hs-name{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:4px 8px}
@@ -313,20 +287,14 @@ body #half-shells{width:min(100%,1260px,calc((100dvh - 144px)*1.75));box-shadow:
 #half-shells #hs-rhythm[data-effect=slow] i.lit{background:#398ab4}
 #half-shells #hs-rhythm[data-effect=hold] #hs-rescue{color:var(--leaf);font-weight:700}
 #half-shells #hs-rhythm[data-danger] #hs-rescue{color:#a04619;font-weight:600}
-#half-shells[data-mode="5"] .ps-actions{column-gap:14px}
 @container(max-width:366px){
  #half-shells[data-mode="5"] #hs-rhythm{width:143px;min-height:35px;font-size:11px}
  #half-shells[data-mode="5"] #hs-rhythm b{font-size:11px}
- #half-shells[data-mode="5"] .ps-actions{column-gap:4px}
 }
 @media(max-height:560px) and (min-aspect-ratio:6/5){
  body #half-shells[data-mode="5"] #hs-rhythm{width:144px;min-height:34px;font-size:11px}
  body #half-shells[data-mode="5"] #hs-rhythm b{font-size:11px}
- body #half-shells[data-mode="5"] .ps-actions{width:100%;row-gap:6px}
  body #half-shells[data-mode="5"] #hs-home{flex:none;width:95px}
-}
-@media(max-height:330px) and (min-aspect-ratio:6/5){
- body #half-shells[data-mode="5"] .hs-foot,body #half-shells[data-mode="5"] .ps-actions{row-gap:2px}
 }
 @media(max-height:510px) and (max-aspect-ratio:6/5),(max-width:480px) and (min-aspect-ratio:4/5) and (max-height:600px){
  body #half-shells[data-mode="5"] #hs-rhythm{min-height:33px;font-size:11px;line-height:1.4}
@@ -363,7 +331,6 @@ body #half-shells[data-screen=home]{--page-h:calc(100dvh - env(safe-area-inset-t
 #half-shells .ps-choice strong{font-size:clamp(18px,2.5cqw,30px);font-family:"Songti SC",STSong,serif;letter-spacing:.09em;line-height:1.35;white-space:nowrap}
 #half-shells .ps-choice small{font-size:clamp(11px,1.27cqw,15px);font-variant-numeric:tabular-nums;white-space:nowrap}
 #half-shells .ps-choice svg{width:100%;overflow:visible}
-#half-shells .ps-choice>svg:last-child,#half-shells #hs-back svg,#half-shells .ps-actions svg{stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2;fill:none}
 /* 24 关铺满一页。横屏六列、竖屏四列，整行保留关名和纪录。 */
 body #half-shells[data-screen=levels]{width:min(100%,1140px,198dvh)}
 #half-shells #hs-select{
@@ -426,15 +393,9 @@ body #half-shells[data-screen=levels]{width:min(100%,1140px,198dvh)}
  #half-shells #hs-select-list svg{height:0;margin:0}
  #half-shells .hs-no .hs-progress{font-size:.8em;word-spacing:-.09em}
 }
-#half-shells .ps-actions{display:flex;gap:7px;align-items:center;justify-content:center}
-#half-shells .ps-actions button{display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--edge);border-radius:11px;padding:0 13px;color:var(--leaf);height:42px;font-size:13px;white-space:nowrap}
-#half-shells .ps-actions svg{width:18px;height:18px}
-#half-shells .ps-actions #hs-pick{background:#fbe8bf;border-color:#e6c895;color:#603e20}
-#half-shells .ps-actions #hs-fresh{background:var(--leaf);border-color:var(--leaf);color:var(--ground)}
 #half-shells #hs-level-title{white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(hover:hover){
  #half-shells .ps-choice:hover,#half-shells #hs-select-list button:hover{transform:translateY(-3px)}
- #half-shells .ps-actions button:hover{filter:brightness(.94)}
 }
 #half-shells .ps-choice:active,#half-shells #hs-select-list button:active{transform:translateY(2px)}
 @media(max-aspect-ratio:9/10){
@@ -452,11 +413,6 @@ body #half-shells[data-screen=levels]{width:min(100%,1140px,198dvh)}
  body #half-shells .ps-choice small{font-size:3.28cqw}
 }
 @media(max-height:560px) and (min-aspect-ratio:6/5){
- body #half-shells .ps-actions{flex-wrap:wrap;gap:4px}
- body #half-shells .ps-actions button{font-size:12px;gap:3px;height:34px;padding:0 8px}
- body #half-shells .ps-actions #hs-fresh{width:136px}
- body #half-shells .ps-actions #hs-home:only-child{width:100%}
- body #half-shells .ps-actions svg{width:15px;height:15px}
  body #half-shells .hs-head #hs-level-title{font-size:14px;max-width:95px}
  body #half-shells .hs-head .hs-name{gap:5px}
  body #half-shells:is([data-mode="4"],[data-mode="18"],[data-mode="21"],[data-mode="25"]) .hs-head #hs-level-title,body #half-shells[data-mode="1"] .hs-head #hs-level-title{font-size:12px;letter-spacing:0}
@@ -531,9 +487,6 @@ body #half-shells[data-screen=levels]{width:min(100%,1140px,198dvh)}
 }
 
 @container(max-width:660px){
- #half-shells .ps-actions{width:100%;gap:6px}
- #half-shells .ps-actions button{height:44px;flex:1;max-width:138px;padding:0 5px}
- #half-shells .ps-actions #hs-fresh{flex:1.15}
  #half-shells .hs-head .hs-tally svg{display:none}
  #half-shells .hs-head #hs-level-title{font-size:clamp(14px,4.6cqw,18px)}
  #half-shells .hs-head .hs-name{gap:7px}
@@ -541,26 +494,16 @@ body #half-shells[data-screen=levels]{width:min(100%,1140px,198dvh)}
 }
 @container(max-width:366px){
  #half-shells:is([data-mode="4"],[data-mode="18"],[data-mode="21"],[data-mode="25"]) .hs-head #hs-level-title{font-size:13px;letter-spacing:0}
- #half-shells .hs-head #hs-shuffle span{display:none}
  #half-shells .hs-head .hs-tally{font-size:12px}
- #half-shells .ps-actions button{gap:3px;font-size:12px;padding:0 3px}
- #half-shells .ps-actions svg{width:16px;height:16px}
  #half-shells .hs-display button{font-size:12px;min-height:40px;padding:0 7px}
 }
 @container(max-width:289px){
- #half-shells .hs-head .hs-tools button{min-width:32px}
- #half-shells .ps-actions button{font-size:11px;height:35px}
- #half-shells .ps-actions svg{display:none}
  #half-shells .hs-display{gap:3px}
  #half-shells .hs-display button{font-size:11px;padding:0 5px;min-height:34px}
-}
-@media(max-height:510px) and (max-aspect-ratio:6/5),(max-width:480px) and (min-aspect-ratio:4/5) and (max-height:600px){
- body #half-shells .ps-actions button{height:33px}
 }
 @container(max-width:245px){
  body #half-shells .hs-head #hs-level-title{font-size:12px;letter-spacing:0}
  body #half-shells .hs-head .hs-name{gap:3px}
- body #half-shells .hs-head .hs-tools button{min-width:29px}
 }
 @media(prefers-reduced-motion:reduce){#half-shells *{animation:none!important;transition:none!important}}
 #half-shells #hs-trail{display:none}
@@ -571,14 +514,12 @@ body #half-shells[data-screen=levels]{width:min(100%,1140px,198dvh)}
 #hs-trail .here{background:#c76a3c}
 #hs-trail .past{background:var(--leaf)}
 @container(max-width:534px){
- #half-shells[data-combo] .hs-head #hs-shuffle span{display:none}
  #half-shells[data-combo] .hs-name{gap:9px}
  #half-shells[data-combo] .hs-tally{font-size:12px}
 }
 @container(max-width:350px){
  #half-shells[data-combo] .hs-head h2{font-size:15px}
  #half-shells[data-combo] .hs-name{gap:5px}
- #half-shells[data-combo] .hs-head .hs-tools button{min-width:32px;padding:0 5px}
 }
 #half-shells #hs-harvest{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:14}
 #half-shells .hs-head .hs-tally #hs-basket{display:block;width:var(--bw,51px);height:auto;aspect-ratio:216/168;flex:none;transform-origin:50% 76%;overflow:visible}
@@ -602,7 +543,6 @@ body #half-shells[data-screen=levels]{width:min(100%,1140px,198dvh)}
  body #half-shells .hs-head{gap:3px;padding-inline:7px 4px}
  body #half-shells .hs-head .hs-name{flex:1 1 auto;flex-wrap:wrap;min-width:0;row-gap:0}
  body #half-shells .hs-head .hs-tools{flex:none}
- body #half-shells .hs-head .hs-tools button{min-width:clamp(30px,9.2cqw,42px)}
 }
 @container(max-width:410px){
  body #half-shells .hs-head #hs-level-title{font-size:clamp(13px,4cqw,16px);letter-spacing:0}
@@ -611,23 +551,17 @@ body #half-shells[data-screen=levels]{width:min(100%,1140px,198dvh)}
  body #half-shells[data-mode="5"] #hs-meter{min-width:43px;justify-content:center}
 }
 @container(max-width:365px){
- body #half-shells .hs-head #hs-shuffle span{display:none}
  body #half-shells .hs-head .hs-tally{font-size:11px}
 }
 @container(max-width:337px){
  body #half-shells .hs-head .hs-name{justify-content:center}
- body #half-shells .hs-head .hs-tools button{min-width:clamp(27px,9cqw,32px);padding-inline:0}
  body #half-shells .hs-head #hs-level-title{font-size:12px}
 }
 @container(max-width:266px){
  body #half-shells .hs-head .hs-name{column-gap:3px}
  body #half-shells .hs-head .hs-tally{--bw:27px;column-gap:2px}
- body #half-shells .hs-head .hs-tools button{min-width:27px}
  body #half-shells .hs-head #hs-clock{font-size:12px}
  body #half-shells .hs-head{padding-inline:4px 1px}
-}
-@container(max-width:365px){
- body #half-shells[data-mode] .hs-head .hs-tools button{min-width:clamp(27px,9cqw,33px);padding-inline:0}
 }
 @container(max-width:345px){
  body #half-shells:is([data-mode="4"],[data-mode="18"],[data-mode="21"]) .hs-head #hs-level-title{display:none}
@@ -640,24 +574,8 @@ body #half-shells[data-screen=levels]{width:min(100%,1140px,198dvh)}
 #half-shells #hs-gate:not([data-state=full]) #hs-rain-basket,
 #half-shells #hs-gate[data-state=full] #hs-gate-pair{display:none}
 
-/* 翻动始终有文字，窄屏将图案叠在文字上面。 */
-#half-shells .hs-head .hs-tools #hs-shuffle{font-weight:600;line-height:1.1;white-space:nowrap}
-body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;font-size:inherit}
-#half-shells .hs-head .hs-tools #hs-shuffle svg{display:block}
-#half-shells .hs-head .hs-tools #hs-shuffle.stirring{background:#ffe3a3;color:#834224}
 #half-shells #hs-wake{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-@container(max-width:660px){
- #half-shells .hs-head .hs-tools #hs-shuffle{padding:0;gap:2px;flex-direction:column;font-size:10.5px}
- #half-shells .hs-head .hs-tools #hs-shuffle svg{width:18px;height:18px}
-}
-@media(max-height:560px) and (min-aspect-ratio:6/5){
- body #half-shells .hs-head .hs-tools #hs-shuffle{padding:0;gap:1px;flex-direction:column;font-size:10.5px}
- body #half-shells .hs-head .hs-tools #hs-shuffle svg{width:18px;height:18px}
-}
-#half-shells .ps-actions #hs-kit{position:relative;color:#774220;background:#ffedc9;border-color:#e2bc7c}
-#half-shells #hs-kit svg{width:22px;height:22px}
 #half-shells #pk-n{position:absolute;right:-4px;top:-7px;min-width:17px;border-radius:20px;line-height:16px;padding:0 4px;color:#fffdf0;background:#ad4e2c;font-weight:600;font-size:11px}
-#half-shells #hs-kit.working{background:#d6edcc;color:#174a33;border-color:#739a6b}
 #half-shells #pk-sheet{
  width:min(414px,96vw);max-height:96dvh;box-sizing:border-box;border:1px solid #dcb981;outline:1px solid #ebce9b;outline-offset:-6px;
  border-radius:24px;padding:19px 22px 20px;color:#67402b;background:#fffaed;box-shadow:0 9px 42px #47240e43;overflow:auto;
@@ -696,27 +614,14 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
 #pk-sheet .pk-rewards p{font-size:12px;line-height:1.6;color:#795d44;margin:11px 0 0}
 #half-shells #pk-toast{position:absolute;top:3%;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;text-align:center;background:#245747;color:#fffdf2;line-height:1.45;border-radius:20px;box-shadow:0 3px 10px #42260024;z-index:20;padding:7px 14px;pointer-events:none;font-size:13px}
 @container(max-width:780px){
- #half-shells .ps-actions button{padding-inline:7px;gap:3px}
  #half-shells .hs-panel #hs-view{width:99px}
 }
 @container(max-width:366px){
- #half-shells .ps-actions button{padding-inline:2px;gap:2px}
- #half-shells #hs-kit svg{width:17px;height:17px}
- #half-shells .ps-actions #hs-fresh svg{display:none}
  #half-shells #pk-toast{font-size:11px;padding:5px 9px}
 }
 @container(max-width:300px){
- #half-shells .ps-actions{gap:3px}
- #half-shells .ps-actions button svg{display:none}
  #half-shells[data-mode="5"] #hs-rhythm{width:126px;font-size:10px}
  #half-shells #pk-n{right:-1px;font-size:10px;top:-6px;min-width:14px;line-height:14px}
-}
-@media(max-height:560px) and (min-aspect-ratio:6/5){
- body #half-shells[data-mode] .ps-actions{width:100%;gap:5px 4px}
- body #half-shells[data-mode] .ps-actions button{flex:none;width:calc(50% - 3px);font-size:12px;gap:2px;padding:0 1px;height:34px}
- body #half-shells[data-mode] .ps-actions #hs-fresh,body #half-shells[data-mode="5"] .ps-actions #hs-home{width:calc(50% - 3px)}
- body #half-shells .ps-actions #hs-fresh svg{display:none}
- body #half-shells #hs-kit svg{width:18px}
 }
 @media(max-width:363px),(max-height:575px){
  #half-shells #pk-sheet{padding:14px 15px 15px}
@@ -838,78 +743,194 @@ body #half-shells[data-mode] .hs-head .hs-tools #hs-shuffle span{display:inline;
 #half-shells .hs-tiles .hs-shard.locking{--line:#18674b;transition:transform 85ms ease-out}
 #half-shells .hs-tiles .hs-shard.locking>svg{filter:drop-shadow(0 0 3px #eeae43) drop-shadow(0 2px 2px #78492561)}
 #half-shells .hs-tiles .hs-shard .hs-stitch{pointer-events:none;stroke-linecap:round;stroke-linejoin:round}
-/* 手机盘面直接分配安全区域剩余的空间，操作提示和导航始终在盘外。 */
-body{
- --safe-h:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
-}
+
+/* 桌面的四组操作键。视觉圆扣比可点范围小，盘边留给画圈手势。 */
+body{--safe-h:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 @supports(height:100dvh){
  body{--safe-h:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 }
-@media(min-width:280px) and (max-width:660px) and (min-height:430px) and (max-aspect-ratio:9/10){
+#half-shells:not([data-screen=play]) .hs-wood{display:none}
+body #half-shells[data-screen=play]{
+ --phone-board:portrait;--hit:clamp(44px,11vw,54px);--edge-gap:clamp(6px,2.35vmin,17px);
+ --next:calc(var(--edge-gap) + var(--hit) + 3px);--gutter:calc(var(--edge-gap) + var(--hit) + 6px);
+ --cap:45px;--base:51px;--ink-ware:#214f43;--ware:#fffaeb;
+ --glaze:linear-gradient(150deg,#fffcf3 8%,#fff8e9 62%,#f5e8ce);
+ --lift:0 1px 1px #613e2354,0 3px 9px #48270330;
+ display:grid;place-items:center;grid-template:1fr / minmax(0,1fr);width:100%;height:var(--safe-h);box-shadow:none;
+ background:#bc9670;border-radius:0;
+}
+/* 木纹延伸到刘海和底部手势条下方，触点仍留在安全区。 */
+body:has(#half-shells[data-screen=play]){overflow:hidden}
+body #half-shells[data-screen=play]{overflow:visible}
+body #half-shells[data-screen=play] .hs-wood{
+ position:absolute;pointer-events:none;
+ top:calc(0px - env(safe-area-inset-top,0px));left:calc(0px - env(safe-area-inset-left,0px));
+ width:calc(100% + env(safe-area-inset-left,0px) + env(safe-area-inset-right,0px));
+ height:calc(100% + env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px))
+}
+body #half-shells[data-screen=play]::before{content:'';position:absolute;inset:calc(0px - env(safe-area-inset-top,0px)) calc(0px - env(safe-area-inset-right,0px)) calc(0px - env(safe-area-inset-bottom,0px)) calc(0px - env(safe-area-inset-left,0px));z-index:1;pointer-events:none;background:radial-gradient(ellipse at 46% 39%,#fff3cb18 5%,transparent 60%,#411f0b22 105%)}
+body #half-shells[data-screen=play] .hs-table{
+ grid-area:1 / 1;z-index:2;background:transparent;align-self:start;margin-top:var(--cap);min-height:0;
+ height:calc(100% - var(--cap) - var(--base));width:min(100%,calc(var(--safe-h) * .81));aspect-ratio:auto
+}
+#hs-rim{filter:drop-shadow(1px 3px 1px #58311147) drop-shadow(2px 6px 5px #42261235)}
+#hs-linen{filter:drop-shadow(0 1px 1px #47210e36)}
+body #half-shells[data-screen=play] :is(.hs-head,.hs-foot,.hs-tools,.ps-actions){display:contents}
+body #half-shells[data-screen=play] :is(.hs-head,.hs-foot) button.desk-key{
+ position:absolute;display:grid;grid-template:100% / 100%;place-items:center;z-index:6;width:var(--hit);height:var(--hit);min-width:0;min-height:0;
+ padding:0;border:0;gap:0;border-radius:50%;background:transparent;color:var(--ink-ware);
+ -webkit-touch-callout:none;touch-action:manipulation;transition:transform .14s,filter .14s;isolation:isolate
+}
+#half-shells .desk-key::before,#half-shells .desk-key::after{
+ content:'';position:absolute;inset:9%;border-radius:inherit;z-index:-1;pointer-events:none
+}
+#half-shells .desk-key::before{background:var(--glaze);box-shadow:var(--lift),inset 0 1px 1px #fff,inset 0 -1px 1px #b0824a59}
+#half-shells .desk-key::after{inset:15%;border:1px solid #b98d545c}
+body #half-shells[data-screen=play] :is(.hs-head,.hs-foot) button.desk-key span{display:none}
+body #half-shells[data-screen=play] :is(.hs-head,.hs-foot) button.desk-key svg{
+ display:block;width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none
+}
+body #half-shells[data-screen=play] button:is(#hs-home,#hs-pick,#hs-hint,#hs-kit){left:var(--edge-gap)}
+body #half-shells[data-screen=play] button:is(#hs-pause,#hs-sound,#hs-shuffle,#hs-fresh){right:var(--edge-gap)}
+body #half-shells[data-screen=play] button:is(#hs-home,#hs-sound){top:var(--edge-gap)}
+body #half-shells[data-screen=play] button:is(#hs-pick,#hs-pause){top:var(--next)}
+body #half-shells[data-screen=play] button:is(#hs-kit,#hs-shuffle){bottom:var(--edge-gap)}
+body #half-shells[data-screen=play] button:is(#hs-hint,#hs-fresh){bottom:var(--next)}
+body #half-shells[data-screen=play] .hs-head .hs-tools button#hs-shuffle.desk-key,
+body #half-shells[data-screen=play] .hs-head .hs-tools button#hs-hint.desk-key[aria-pressed=true],
+body #half-shells[data-screen=play] .hs-foot .ps-actions button#hs-kit.desk-key.working{
+ --glaze:linear-gradient(145deg,#347061,#164b40);color:#fff5d6
+}
+body #half-shells[data-screen=play] button#hs-shuffle::before{inset:4%;box-shadow:var(--lift),inset 0 0 0 1.5px #ffedc9}
+body #half-shells[data-screen=play] button#hs-shuffle::after{inset:12%;border-color:#ebd49c88}
+body #half-shells[data-screen=play] .hs-head .hs-tools button#hs-shuffle.desk-key svg{width:53%;height:53%}
+body #half-shells[data-screen=play] button#hs-shuffle.stirring svg{transform:rotate(-28deg)}
+body #half-shells[data-screen=play] .ps-actions #pk-n{top:0;right:-1px;line-height:16px;min-width:18px;border:1px solid #ffe9c1;box-shadow:0 1px 3px #64291626;background:#a44523;font-size:11px}
+#half-shells .desk-key:disabled{filter:saturate(.42);opacity:.63}
+#half-shells .desk-key:active:not(:disabled){transform:translateY(1px) scale(.93)}
+#half-shells .desk-key:focus-visible{outline-color:white}
+#half-shells #desk-tip{position:absolute;z-index:25;pointer-events:none;border-radius:10px;padding:5px 11px;background:#123f35;color:white;box-shadow:var(--lift);font-size:14px}
+@media(hover:hover){#half-shells button.desk-key:not(:disabled):hover{filter:brightness(1.05);transform:translateY(-1px)}}
+/* 小竹篮、关名和计时在同一块瓷牌上。 */
+body #half-shells[data-screen=play] :is(.hs-head .desk-score,.hs-foot .hs-panel){
+ position:absolute;left:50%;transform:translateX(-50%);z-index:5;max-width:calc(100% - 2 * var(--gutter));
+ width:max-content;min-height:0;align-items:center;justify-content:center;flex-direction:row;flex-wrap:nowrap;
+ text-align:center;pointer-events:none
+}
+body #half-shells[data-screen=play] .hs-head .desk-score{
+ display:flex;flex-direction:column;gap:4px;top:calc(var(--edge-gap) + 2px);padding:2px 15px;min-height:38px;
+ border-radius:28px;background:var(--glaze);box-shadow:var(--lift);outline:1px solid #b98d545c;outline-offset:-4px
+}
+body #half-shells[data-screen=play] .hs-head .desk-score .hs-name{
+ display:flex;align-items:center;flex-flow:row nowrap;justify-content:center;gap:9px;width:100%;padding:0
+}
+body #half-shells[data-screen=play] .hs-head .hs-name #hs-level-title{display:block;max-width:none;font-size:16px;letter-spacing:.035em;line-height:1.4;color:var(--ink-ware)}
+body #half-shells[data-screen=play] .hs-head .hs-name .hs-tally{
+ --bw:34px;column-gap:4px;color:#684026;font-size:14px;letter-spacing:0;line-height:1.2;padding-left:9px;border-left:1px solid #c3a87d73
+}
+body #half-shells[data-screen=play] .hs-head #hs-clock{font-size:15px}
+body #half-shells[data-screen=play] #hs-meter{min-width:45px;justify-content:center}
+body #half-shells[data-screen=play] #hs-load-label{display:none}
+body #half-shells[data-screen=play] .hs-foot .hs-panel{
+ display:flex;bottom:var(--edge-gap);gap:7px;padding:3px 13px 3px 8px;min-height:46px;
+ border-radius:18px;color:var(--ink-ware);background:#fff9eaf5;box-shadow:var(--lift)
+}
+body #half-shells[data-screen=play] .hs-foot .hs-panel output{min-width:0;line-height:1.33;display:block;text-align:left;font-size:13px;text-wrap:pretty}
+body #half-shells[data-screen=play] .hs-panel #hs-title{font-size:14px;letter-spacing:.015em;color:var(--ink-ware);line-height:1.45}
+body #half-shells[data-screen=play] .hs-foot .hs-panel #hs-loupe{display:grid;place-items:center;min-height:42px;flex:none;pointer-events:auto}
+body #half-shells[data-screen=play] .hs-foot .hs-panel #hs-view{width:clamp(52px,17cqw,78px)}
+body #half-shells[data-screen=play] #hs-loupe .hs-glass{right:-1px;bottom:0;width:17px;height:17px}
+body #half-shells[data-screen=play][data-mode="5"]{--cap:75px}
+body #half-shells[data-screen=play][data-mode="5"] .hs-head .desk-score{border-radius:19px;padding:5px 12px 7px}
+body #half-shells[data-screen=play][data-mode="5"] #hs-rhythm{
+ display:flex;align-items:center;justify-content:center;min-height:0;width:max-content;max-width:100%;gap:6px;padding:0;border-radius:8px;font-size:12px;line-height:1.4;white-space:normal;text-wrap:balance
+}
+body #half-shells[data-screen=play][data-mode="5"] #hs-rhythm b{font-size:12px;flex:none}
+body #half-shells[data-screen=play] .hs-table .hs-display{padding-bottom:10%}
+body #half-shells[data-screen=play] .hs-table:has(#hs-gate:not([hidden])) :is(.hs-surface,.hs-tiles){filter:blur(4px)}
+body #half-shells[data-screen=play] #hs-gate{backdrop-filter:none;-webkit-backdrop-filter:none;background:radial-gradient(ellipse closest-side,#482d1633 50%,#482d161c 90%,transparent 125%)}
+body #half-shells[data-screen=play] #hs-gate section{outline:1px solid #c2a4747d;outline-offset:-6px}
+body #half-shells[data-screen=play] #hs-big{border-radius:32px}
+#half-shells[data-screen=play] .hs-table:has(#hs-gate:not([hidden])){border-radius:32px}
+body #half-shells[data-screen=play] :is(#hs-duel,#pk-toast){top:1.5%}
+@media(max-aspect-ratio:11/10){
+ body #half-shells[data-screen=play][data-mode="5"] :is(#hs-duel,#pk-toast){top:2px}
+ body #half-shells[data-screen=play][data-mode="5"][data-rival]{--cap:calc(var(--edge-gap) + 81px)}
+ body #half-shells[data-screen=play][data-mode="5"] #hs-duel{padding:3px 10px;font-size:12px}
+ body #half-shells[data-screen=play][data-mode="5"] #hs-rhythm{flex-wrap:wrap;row-gap:0}
+ body #half-shells[data-screen=play][data-mode="5"] #hs-rescue{white-space:nowrap}
+}
+@media(max-width:378px),(max-height:570px){
+ body #half-shells[data-screen=play]{--edge-gap:5px;--hit:44px;--cap:39px;--base:48px}
+ body #half-shells[data-screen=play] .hs-head .desk-score{min-height:35px;padding:2px 11px}
+ body #half-shells[data-screen=play] .hs-head .desk-score .hs-name{gap:6px}
+ body #half-shells[data-screen=play] .hs-head .hs-name #hs-level-title{font-size:14px;letter-spacing:0}
+ body #half-shells[data-screen=play] .hs-head .hs-name .hs-tally{font-size:13px;--bw:28px;padding-left:6px}
+ body #half-shells[data-screen=play] .hs-foot .hs-panel{padding:2px 9px 2px 5px;gap:4px}
+ body #half-shells[data-screen=play] .hs-foot .hs-panel output{font-size:12px}
+ body #half-shells[data-screen=play] .hs-panel #hs-title{font-size:13px}
+}
+@media(max-width:365px){
+ body #half-shells[data-screen=play] .hs-name:has(#hs-clock:not([hidden])) #hs-level-title{font-size:0!important}
+ body #half-shells[data-screen=play] .hs-name:has(#hs-clock:not([hidden])) #hs-level-title:before{content:attr(data-short);font-size:14px}
+ body #half-shells[data-screen=play][data-mode="5"]{--cap:80px}
+ body #half-shells[data-screen=play][data-mode="5"] #hs-rhythm{display:grid;gap:0;font-size:12px;line-height:1.25}
+ body #half-shells[data-screen=play][data-mode="5"] #hs-rhythm b{justify-content:center}
+}
+@media(min-aspect-ratio:11/10){
  body #half-shells[data-screen=play]{
-  --phone-board:portrait;--bar:48px;--dock:104px;
-  width:100%;height:var(--safe-h);display:grid;grid-template-columns:minmax(0,1fr);
-  grid-template-rows:var(--bar) minmax(0,1fr) var(--dock);
-  border-radius:0;box-shadow:none;
+  --phone-board:landscape;--rail:clamp(77px,11.2vw,158px);--hit:clamp(44px,5.5vw,56px);
+  --edge-gap:clamp(5px,2.6vmin,20px)
  }
- body #half-shells[data-screen=play] .hs-head{padding:0 6px 0 10px;gap:3px}
- body #half-shells[data-screen=play] .hs-head .hs-name{flex:1 1 auto;min-width:0;column-gap:clamp(3px,1.1cqw,7px);flex-wrap:nowrap}
- body #half-shells[data-screen=play] .hs-head #hs-level-title{font-size:clamp(12px,3.5cqw,17px);letter-spacing:0;overflow:hidden;text-overflow:ellipsis}
- body #half-shells[data-screen=play] .hs-head .hs-tally{--bw:clamp(28px,8cqw,38px);column-gap:3px;flex:none}
- body #half-shells[data-screen=play] .hs-head :is(#hs-clock,#hs-meter){flex:none}
- body #half-shells[data-screen=play] .hs-head .hs-tools{gap:0;flex:none}
- body #half-shells[data-screen=play] .hs-head .hs-tools button{
-  min-width:clamp(36px,11cqw,46px);padding:0 3px;min-height:44px
+ body #half-shells[data-screen=play] .hs-table{
+  width:min(calc(100% - 2 * var(--rail) + clamp(24px,4.45vw,42px)),calc(var(--safe-h) * 2.15));height:min(100%,74vw);margin:0;align-self:center
  }
- body #half-shells[data-screen=play] .hs-table{height:100%;aspect-ratio:auto;min-height:0}
- body #half-shells[data-screen=play] .hs-foot{
-  display:grid;grid-template-rows:minmax(0,1fr) 44px;grid-template-columns:minmax(0,1fr);
-  padding:0 9px 7px;gap:1px;align-items:center
+ body #half-shells[data-screen=play] :is(.hs-head .desk-score,.hs-foot .hs-panel){
+  top:50%;bottom:auto;transform:translateY(-50%);width:calc(var(--rail) - 8px);max-width:none;
+  border-radius:18px;flex-direction:column;gap:5px;padding:10px 4px;height:auto
  }
- body #half-shells[data-screen=play] .hs-foot .hs-panel{min-height:0;gap:9px}
- body #half-shells[data-screen=play] .hs-panel output{line-height:1.32;min-width:0}
- body #half-shells[data-screen=play] .hs-panel strong{line-height:1.38}
- body #half-shells[data-screen=play] .hs-panel #hs-view{width:clamp(70px,22cqw,94px)}
- body #half-shells[data-screen=play] .ps-actions button{height:44px}
- body #half-shells[data-screen=play] .hs-display{padding-bottom:8%}
- body #half-shells[data-screen=play] #hs-duel{top:1.3%}
- body #half-shells[data-screen=play] #pk-toast{top:1.5%}
+ body #half-shells[data-screen=play] .hs-head .desk-score{left:6px}
+ body #half-shells[data-screen=play] .hs-head .desk-score .hs-name{flex-direction:column;gap:5px}
+ body #half-shells[data-screen=play] button:is(#hs-home,#hs-sound){top:var(--edge-gap)}
+ body #half-shells[data-screen=play] button:is(#hs-pick,#hs-pause){top:var(--edge-gap)}
+ body #half-shells[data-screen=play] button:is(#hs-hint,#hs-fresh){bottom:var(--edge-gap)}
+ body #half-shells[data-screen=play] button:is(#hs-pick,#hs-hint){left:var(--next)}
+ body #half-shells[data-screen=play] button:is(#hs-pause,#hs-fresh){right:var(--next)}
+ body #half-shells[data-screen=play] .hs-head .hs-name #hs-level-title{font-size:clamp(13px,1.7vw,20px);white-space:normal;text-wrap:balance}
+ body #half-shells[data-screen=play] .hs-head .hs-name .hs-tally{--bw:34px;flex-direction:column;padding:4px 0 0;border:none;border-top:1px solid #c3a87d73;gap:2px}
+ body #half-shells[data-screen=play] .hs-head .hs-name .hs-tally #hs-basket{grid-column:1;grid-row:1;margin:auto}
+ body #half-shells[data-screen=play] .hs-head .hs-name .hs-tally :is(#hs-count,#hs-trail){grid-column:1}
+ body #half-shells[data-screen=play] .hs-foot .hs-panel{left:auto;right:6px}
+ body #half-shells[data-screen=play] .hs-foot .hs-panel output{text-align:center;font-size:clamp(12px,1.45vw,15px);text-wrap:balance}
+ body #half-shells[data-screen=play] .hs-foot .hs-panel #hs-view{width:min(90px,calc(var(--rail) - 21px))}
+ body #half-shells[data-screen=play][data-mode="5"] .hs-head .desk-score{padding:10px 5px}
+ body #half-shells[data-screen=play][data-mode="5"] #hs-rhythm{display:grid;line-height:1.35;gap:3px;padding-top:5px;border-top:1px solid #c3a87d73;border-radius:0}
+ body #half-shells[data-screen=play][data-mode="5"] #hs-rhythm b{flex-wrap:wrap;justify-content:center}
 }
-@media(min-width:280px) and (max-width:660px) and (min-height:430px) and (max-aspect-ratio:9/10) and (max-height:650px){
- body #half-shells[data-screen=play]{--bar:44px;--dock:92px}
- body #half-shells[data-screen=play] .hs-foot{grid-template-rows:minmax(0,1fr) 40px;padding:0 7px 4px}
- body #half-shells[data-screen=play] .ps-actions button{height:40px}
- body #half-shells[data-screen=play] .hs-panel #hs-view{width:74px}
- body #half-shells[data-screen=play] .hs-panel output{font-size:12px;line-height:1.22}
- body #half-shells[data-screen=play] .hs-panel strong{font-size:13px;line-height:1.25}
+@media(min-aspect-ratio:11/10) and (max-height:430px){
+ body #half-shells[data-screen=play] .hs-head .desk-score .hs-name{gap:3px}
+ body #half-shells[data-screen=play][data-mode="5"] .hs-head .desk-score{padding:7px 4px}
+ body #half-shells[data-screen=play][data-mode="5"] #hs-rhythm{line-height:1.25}
+ body #half-shells[data-screen=play] .hs-foot .hs-panel{gap:4px;padding:6px 4px}
+ body #half-shells[data-screen=play] .hs-foot .hs-panel output{line-height:1.35}
 }
-@media(min-width:280px) and (max-width:460px) and (min-height:430px) and (max-aspect-ratio:9/10){
- body #half-shells[data-screen=play] #hs-load-label{display:none}
- body #half-shells[data-screen=play] #hs-meter{min-width:43px;justify-content:center}
+@media(min-aspect-ratio:11/10) and (max-height:335px){
+ body #half-shells[data-screen=play] .hs-head .hs-name .hs-tally{--bw:26px}
+ body #half-shells[data-screen=play] .hs-foot .hs-panel #hs-view{width:52px}
+ body #half-shells[data-screen=play] .hs-head .hs-name #hs-level-title{font-size:13px}
+ body #half-shells[data-screen=play][data-mode="5"] .hs-head .hs-name .hs-tally #hs-basket{display:none}
+ body #half-shells[data-screen=play][data-mode="5"] #hs-rhythm{font-size:11px;line-height:1.3}
+ body #half-shells[data-screen=play] .hs-panel #hs-title{line-height:1.28}
+ body #half-shells[data-screen=play] .hs-foot .hs-panel output{line-height:1.25}
 }
-@media(min-width:280px) and (max-width:376px) and (min-height:430px) and (max-aspect-ratio:9/10){
- body #half-shells[data-screen=play] .hs-name:has(#hs-clock:not([hidden])) #hs-level-title{font-size:0}
- @media(min-width:320px){body #half-shells[data-screen=play] .hs-name:has(#hs-clock:not([hidden])) #hs-level-title{display:block}}
- body #half-shells[data-screen=play] .hs-name:has(#hs-clock:not([hidden])) #hs-level-title::before{content:attr(data-short);font-size:13px}
-}
-@media(min-width:280px) and (max-width:365px) and (min-height:430px) and (max-aspect-ratio:9/10){
- body #half-shells[data-screen=play] .hs-head{padding:0 3px 0 6px;column-gap:2px}
- body #half-shells[data-screen=play] .hs-head .hs-name{column-gap:4px}
- body #half-shells[data-screen=play][data-mode="5"] .hs-head #hs-level-title{display:none}
- body #half-shells[data-screen=play][data-mode="5"] #hs-rhythm{flex:1.6;min-width:0;font-size:10.8px;line-height:1.35}
- body #half-shells[data-screen=play][data-mode="5"] #hs-rhythm b{font-size:11px}
- body #half-shells[data-screen=play] .hs-foot .hs-panel{gap:6px}
-}
-@media(min-width:510px) and (min-height:276px) and (max-height:560px) and (min-aspect-ratio:6/5){
- body #half-shells[data-screen=play]{
-  --phone-board:landscape;--rail:clamp(142px,19vw,162px);
-  width:100%;height:var(--safe-h);grid-template-columns:minmax(0,1fr) var(--rail);border-radius:0;box-shadow:none
- }
- body #half-shells[data-screen=play] .hs-table{height:100%;aspect-ratio:auto;min-height:0}
- body #half-shells[data-screen=play] .hs-head .hs-tools{gap:0;width:100%;justify-content:center}
- body #half-shells[data-screen=play] .hs-head .hs-tools button{padding:0;min-width:0;flex:1;max-width:46px}
- body #half-shells[data-screen=play] .hs-foot{align-self:stretch;justify-content:space-evenly}
- body #half-shells[data-screen=play] .hs-panel{justify-content:center}
+@media(max-width:305px){
+ body #half-shells[data-screen=play]{--hit:38px;--edge-gap:3px;--gutter:44px}
+ body #half-shells[data-screen=play] .hs-head .desk-score{padding-inline:8px}
+ body #half-shells[data-screen=play] .hs-head .hs-name .hs-tally{font-size:12px;--bw:24px;padding-left:3px}
+ body #half-shells[data-screen=play] .hs-head .hs-name #hs-level-title{font-size:12px}
+ body #half-shells[data-screen=play] .hs-head .desk-score .hs-name{gap:4px}
+ body #half-shells[data-screen=play] .hs-head #hs-clock{font-size:13px}
+ body #half-shells[data-screen=play][data-mode="5"] .hs-head .hs-name #hs-level-title{display:none}
 }
 </style>
 <svg class="hs-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -1458,17 +1479,23 @@ body{
   <div id="hs-select-list" role="group" aria-label="拼一盘 · 24 关"></div>
  </div>
 </section>
+<svg class="hs-wood" viewBox="0 0 640 364" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use id="hs-tabletop" href="#pt-base3"/></svg>
 <header class="hs-head">
- <div class="hs-name"><h2 id="hs-level-title">找另一半</h2><div class="hs-tally"><svg id="hs-basket" viewBox="-108 -88 216 168" aria-hidden="true"></svg><span id="hs-count" aria-live="polite">0 / 3</span><span id="hs-trail"></span></div><span id="hs-clock" role="timer" hidden>00:45</span><div id="hs-meter" hidden><span id="hs-load-label">盘内</span><span id="hs-load">0 / 20</span><i aria-hidden="true"></i></div></div>
+ <div class="desk-score"><div class="hs-name"><h2 id="hs-level-title">找另一半</h2><div class="hs-tally"><svg id="hs-basket" viewBox="-108 -88 216 168" aria-hidden="true"></svg><span id="hs-count" aria-live="polite">0 / 3</span><span id="hs-trail"></span></div><span id="hs-clock" role="timer" hidden>00:45</span><div id="hs-meter" hidden><span id="hs-load-label">盘内</span><span id="hs-load">0 / 20</span><i aria-hidden="true"></i></div></div>
+  <div id="hs-rhythm" role="timer" aria-label="连击和救场">
+   <b><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span id="hs-chain"></span></b>
+   <span id="hs-rescue"></span>
+  </div>
+ </div>
  <div class="hs-tools">
-  <button type="button" id="hs-pause" aria-label="暂停" title="暂停" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" style="stroke-width:3.3"/></svg></button>
-  <button type="button" id="hs-shuffle" title="点一下翻动，或从空白处画大圈" aria-label="点一下翻动，或从空白处画大圈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5C5.6 2 16.4 1 19 8.4m-5-2 5.2 2.4 1.6-5M3 15.5c0-2.3 2.4-4 5.1-3.5 3 .6 3 1 6.1.2C18 11 21 12.8 21 15.6c0 3.4-4 5-7.2 4-2.5-.8-3.1-.6-5.1 0C5.8 20.4 3 18.4 3 15.5ZM6.3 15c.6-.5 1.3-.6 2-.4"/></svg><span>翻动</span></button>
-  <button type="button" id="hs-hint" aria-pressed="false" title="提示一对" aria-label="提示一对"><svg viewBox="0 0 24 24"><path d="M9 17c-.3-2.9-4-4.3-4-8a7 7 0 0 1 14 0c0 3.7-3.7 5-4 8zM10 20h4m-3 2h2M9 9q.3-2.5 2.8-3"/></svg><span>提示</span></button>
-  <button type="button" id="hs-sound" aria-label="关闭声音" title="关闭声音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="waves" d="M15.7 8.5a5 5 0 0 1 0 7M18.8 5.6a9 9 0 0 1 0 12.8"/><path class="slash" d="m16 10 5 5m0-5-5 5"/></svg></button>
+  <button type="button" id="hs-pause" class="desk-key" data-key="暂停" aria-label="暂停" title="暂停" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" style="stroke-width:3.3"/></svg></button>
+  <button type="button" id="hs-shuffle" class="desk-key" data-key="翻动" title="点一下翻动，或从空白处画大圈" aria-label="点一下翻动，或从空白处画大圈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5C5.6 2 16.4 1 19 8.4m-5-2 5.2 2.4 1.6-5M3 15.5c0-2.3 2.4-4 5.1-3.5 3 .6 3 1 6.1.2C18 11 21 12.8 21 15.6c0 3.4-4 5-7.2 4-2.5-.8-3.1-.6-5.1 0C5.8 20.4 3 18.4 3 15.5ZM6.3 15c.6-.5 1.3-.6 2-.4"/></svg><span>翻动</span></button>
+  <button type="button" id="hs-hint" class="desk-key" data-key="提示" aria-pressed="false" title="提示一对" aria-label="提示一对"><svg viewBox="0 0 24 24"><path d="M9 17c-.3-2.9-4-4.3-4-8a7 7 0 0 1 14 0c0 3.7-3.7 5-4 8zM10 20h4m-3 2h2M9 9q.3-2.5 2.8-3"/></svg><span>提示</span></button>
+  <button type="button" id="hs-sound" class="desk-key" data-key="声音" aria-label="关闭声音" title="关闭声音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="waves" d="M15.7 8.5a5 5 0 0 1 0 7M18.8 5.6a9 9 0 0 1 0 12.8"/><path class="slash" d="m16 10 5 5m0-5-5 5"/></svg></button>
  </div>
 </header>
 <div class="hs-table">
- <svg class="hs-surface" viewBox="-320 -182 640 364" preserveAspectRatio="none" aria-hidden="true"><use id="hs-tabletop" href="#pt-base3"/><g id="hs-china"><use id="hs-linen" href="#pt-cloth3"/><use id="hs-rim" href="#pt-dish3"/></g><g id="hs-husk" style="filter:drop-shadow(0 2px 1.2px #67381359)"></g></svg>
+ <svg class="hs-surface" viewBox="-320 -182 640 364" preserveAspectRatio="none" aria-hidden="true"><g id="hs-china"><use id="hs-linen" href="#pt-cloth3"/><use id="hs-rim" href="#pt-dish3"/></g><g id="hs-husk" style="filter:drop-shadow(0 2px 1.2px #67381359)"></g></svg>
  <div class="hs-tiles" role="group" aria-label="找壳形一样、红衣仁恰好互补的两瓣"></div>
  <svg class="hs-finish" viewBox="-320 -182 640 364" preserveAspectRatio="none" aria-hidden="true"></svg>
  <div id="hs-duel" role="status" hidden></div>
@@ -1496,14 +1523,10 @@ body{
   <output aria-live="polite"><strong id="hs-title"></strong><span id="hs-desc"></span></output>
  </div>
  <nav class="ps-actions" aria-label="游戏菜单">
-  <div id="hs-rhythm" role="timer" aria-label="连击和救场">
-   <b><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span id="hs-chain"></span></b>
-   <span id="hs-rescue"></span>
-  </div>
-  <button type="button" id="hs-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 11 12 3l9.5 8M5 10v11h5v-7h4v7h5V10"/></svg><span>首页</span></button>
-  <button type="button" id="hs-kit" aria-haspopup="dialog"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#pk-pouch"/></svg><span>道具</span><b id="pk-n" aria-hidden="true">4</b></button>
-  <button type="button" id="hs-pick"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>选关</button>
-  <button type="button" id="hs-fresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4L3 10m0-6v6h6M4 13a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></svg>换一盘</button>
+  <button type="button" id="hs-home" class="desk-key" data-key="首页" aria-label="首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.6 11.2 8.1-7.1q1.3-1.2 2.6 0l8.1 7.1M5 9.5v9.4q0 1.6 1.7 1.6h3.1v-5.1q0-1.2 1.3-1.2h1.8q1.3 0 1.3 1.2v5.1h3.1q1.7 0 1.7-1.6V9.5"/></svg><span>首页</span></button>
+  <button type="button" id="hs-kit" class="desk-key" data-key="道具篮" title="道具篮" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8 6.7 4.4q-.4-1 .7-1l2.7.4 2-1.2 2.1 1.2 2.5-.4q1.2 0 .6 1L15 8c4 3.4 6 6.8 5.3 9.5-.8 3.4-4.4 3.6-8.3 3.6s-7.5-.2-8.3-3.6C3 14.8 5 11.4 9 8Zm-1.4-.2h8.8m-1.2 0 3.4 1.3"/><path d="M9 16c.2-1.2 1.2-1.2 1.9-1.9.6-.6.8-1.8 2.3-1.8 1.8 0 2.3 2 .9 3-.9.6-1.1 1-1.6 1.6C11 18.8 8.8 17.7 9 16Z" stroke-width="1.25"/></svg><span>道具</span><b id="pk-n" aria-hidden="true">4</b></button>
+  <button type="button" id="hs-pick" class="desk-key" data-key="选关" title="选关" aria-label="选关"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>选关</span></button>
+  <button type="button" id="hs-fresh" class="desk-key" data-key="换一盘" title="换一盘" aria-label="换一盘"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-15 12 12)"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.1m6.8 0h.1M12 12h.1m-3.6 3.5h.1m6.8 0h.1" stroke-width="2.65"/></g></svg><span>换一盘</span></button>
  </nav>
 </footer>
 <dialog id="friend-sheet" aria-labelledby="friend-name" aria-describedby="friend-goal">
@@ -1532,6 +1555,7 @@ body{
  </div>
 </dialog>
 
+<div id="desk-tip" role="status" hidden></div>
 <svg id="hs-harvest" aria-hidden="true"></svg>
 <script>
 (()=>{
@@ -3084,7 +3108,7 @@ body{
  // 摆盘使用横盘坐标，竖屏时整盘转向。每次接上新片只推开附近挡住的壳。
  // 横纵屏共享同一份原盘数据。只在显示和拾取时使用实际屏幕对应的倍率。
  let phone=false;
- const chamber=()=>portrait?Math.min(1.06,H/488,W/302):Math.min(1.075,W/529,H/288);
+ const chamber=()=>portrait?Math.min(1.085,H/488,W/295):Math.min(1.075,W/529,H/288);
  const chipFactor=()=>phone?chamber():portrait?.88:1;
  const across=()=>{
   if(!phone)return 1;
@@ -3446,6 +3470,48 @@ body{
  }
  loupe.onclick=()=>magnify(big.hidden);
  big.onclick=()=>{magnify(false);loupe.focus({preventScroll:true})};
+ // 桌面图标可按住查看名称。看过标签的那次触摸不会再触发按钮。
+ const tip=q('#desk-tip');
+ let preview=null,pressTimer=0;
+ function hideKey(){
+  clearTimeout(pressTimer);preview=null;tip.hidden=true;
+ }
+ function showKey(key){
+  if(!key.isConnected||key.hidden)return;
+  const b=key.getBoundingClientRect(),a=root.getBoundingClientRect();
+  tip.textContent=['hs-sound','hs-home','hs-hint'].includes(key.id)?key.title:key.dataset.key;
+  tip.hidden=false;
+  const left=b.left+b.width/2-a.left-tip.offsetWidth/2;
+  tip.style.left=Math.max(5,Math.min(a.width-5-tip.offsetWidth,left))+'px';
+  tip.style.top=(b.top-a.top<a.height/2?b.bottom-a.top+4:b.top-a.top-tip.offsetHeight-4)+'px';
+ }
+ for(const key of root.querySelectorAll('.desk-key')){
+  key.addEventListener('contextmenu',e=>e.preventDefault());
+  key.addEventListener('pointerdown',e=>{
+   if(e.button!==0||!e.isPrimary||key.disabled)return;
+   hideKey();
+   preview={key,id:e.pointerId,shown:false};
+   pressTimer=setTimeout(()=>{
+    if(preview?.key===key){preview.shown=true;showKey(key)}
+   },380);
+  });
+  key.addEventListener('focus',()=>{if(key.matches(':focus-visible'))showKey(key)});
+  key.addEventListener('blur',()=>{if(!preview)hideKey()});
+  key.addEventListener('click',e=>{
+   if(preview?.key===key&&preview.shown&&e.detail>0){
+    e.preventDefault();e.stopImmediatePropagation();hideKey();
+   }
+  },true);
+ }
+ window.addEventListener('pointerup',e=>{
+  if(e.pointerId!==preview?.id)return;
+  const last=preview;
+  clearTimeout(pressTimer);tip.hidden=true;
+  if(!last.shown){preview=null;return}
+  pressTimer=setTimeout(()=>{if(preview===last)hideKey()},500);
+ },true);
+ window.addEventListener('pointercancel',hideKey);
+ window.addEventListener('blur',hideKey);
  const shuf=q('#hs-shuffle'),bulb=q('#hs-hint'),count=q('#hs-count'),sound=q('#hs-sound');
  // 拟音均在本机计算。每种声音保留三份略有差别的短采样，速度再随手势轻微浮动。
  let audio=null,music=true;
@@ -4099,11 +4165,10 @@ body{
   portrait=phone?fit==='portrait':box.width<box.height;
   // SVG、旋转后的壳、手指和入篮动画都用同一把尺子。可用高度包含浏览器地址栏的变化。
   if(phone){
-   const scale=portrait?Math.min(box.width/316,box.height/412):Math.min(box.width/518,box.height/313);
+   const scale=portrait?Math.min(box.width/311,box.height/412):Math.min(box.width/518,box.height/311);
    W=box.width/scale;H=box.height/scale;
   }else [W,H]=portrait?[364,510]:[640,364];
   for(const s of [fx,q('.hs-surface')])s.setAttribute('viewBox',[-W/2,-H/2,W,H].join(' '));
-  q('#hs-tabletop').setAttribute('transform','translate('+(-W/2)+' '+(-H/2)+') scale('+(W/640)+' '+(H/364)+')');
   const china=phone?(portrait?'rotate(90) ':'')+'scale('+((portrait?H:W)*.945/560)+' '+((portrait?W:H)*.967/300)+')':
    portrait?'rotate(90) scale(.8 1.05)':'';
   q('#hs-china').setAttribute('transform',china);
@@ -4334,7 +4399,7 @@ body{
   }
   else if(scene===3)prompt('从壳堆里找出 10 对','点壳边拿起，空白处画圈翻动');
   else if(isDaily())prompt(overtime?'慢慢拼完':'空壳看腰线，红仁找互补',overtime?'加时不计纪录':'从空白处画大圈翻动');
-  else if(scene===4)prompt(overtime?'慢慢拼完':'45 秒，合上 10 对',overtime?'带仁的两瓣要刚好互补':'拼错扣 2 秒 · 提示 1 次');
+  else if(scene===4)prompt(overtime?'慢慢拼完':'45 秒合 10 对',overtime?'带仁的两瓣要刚好互补':'拼错扣 2 秒 · 提示 1 次');
   else if(scene===5)rainPrompt();
   else prompt('点两瓣，对齐凹窝','合上后，每窝刚好一粒仁');
  }
@@ -5282,7 +5347,7 @@ body{
    rain.paintAt=Math.min(rain.paintAt,end-(s-1)*1000);
    return s+' 秒';
   };
-  let headline=chain?chain+' 连击':'每 3 连击减速';
+  let headline=chain?chain+' 连击':'3 连击减速';
   if(full)headline='最高 '+chain+' 连击';
   else if(slow)headline=(chain?headline+' · ':'')+'缓落 '+seconds(rain.slowEnd);
   else if(chain)headline+=' · '+seconds(rain.chainEnd);
@@ -5292,7 +5357,7 @@ body{
    holding?'救场成功 · 停雨 '+seconds(rain.holdEnd):
    now<rain.coolEnd?'救场冷却 '+seconds(rain.coolEnd):
    rain.primed?'再合 1 对停雨 · '+seconds(rain.chainEnd):
-   danger?'连合 2 对救场停雨':'17 瓣起 · 连合 2 对救场';
+   danger?'连合 2 对救场停雨':'17 瓣起连合两对救场';
   if(chain&&!full)rain.paintAt=Math.min(rain.paintAt,rain.chainEnd);
  }
  function chainPair(now){
@@ -5372,7 +5437,7 @@ body{
  // 第 23 关与花生雨共用横盘坐标。转屏时整堆旋转，层次和可拿取的位置不变。
  const pileScale=.72;
  // 落雨、密堆、起落中的壳共用等比投影。保留遮挡层次、凹窝露出面积和落点。
- const pileFactor=()=>phone?Math.min(1.08,(portrait?H:W)/497,(portrait?W:H)/302):portrait?.89:1;
+ const pileFactor=()=>phone?Math.min(1.10,(portrait?H:W)/497,(portrait?W:H)/298):portrait?.89:1;
  function stackedSlot(p,id,z,k){
   const a=p.rotation+(portrait?90:0),lean=(a+90)%180-90;
   return {id,x:(portrait?-p.y:p.x)*k,y:(portrait?p.x:p.y)*k,lean,
@@ -5709,7 +5774,7 @@ body{
   q('#hs-again').textContent='原盘再试';
   // 21 和 23 共用同一批壳，位置、角度和遮挡由各自的布局种子控制。
   firstLayout=(Math.imul(seed,0x9e3779b9)^0x34578^(scene===4?0x6bf54a3e:0))>>>0;
-  root.dataset.screen='play';root.dataset.mode=scene;
+  root.dataset.screen='play';root.dataset.mode=scene;root.toggleAttribute('data-rival',scene===5&&!!challenge);
   root.dataset.stage=no;
   root.toggleAttribute('data-combo',!!spec.combo);
   const trail=q('#hs-trail');
