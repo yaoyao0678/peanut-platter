@@ -739,6 +739,8 @@ body #half-shells[data-screen=levels]{width:min(100%,1140px,198dvh)}
 #half-shells[data-seams] #hs-trail .here{background:#dfa052}
 #half-shells .hs-tiles .hs-shard.hs-drag{pointer-events:none}
 #half-shells .hs-tiles .hs-shard.hs-drag svg *{pointer-events:none}
+#half-shells .hs-tiles .hs-shard.hs-drag:not(.hs-magnet) svg{filter:drop-shadow(0 6px 3px #64331859)}
+#half-shells .hs-tiles .hs-shard.hs-magnet svg{transition:transform 85ms ease-out}
 #half-shells .hs-tiles .hs-shard.locking{--line:#18674b;transition:transform 85ms ease-out}
 #half-shells .hs-tiles .hs-shard.locking>svg{filter:drop-shadow(0 0 3px #eeae43) drop-shadow(0 2px 2px #78492561)}
 #half-shells .hs-tiles .hs-shard .hs-stitch{pointer-events:none;stroke-linecap:round;stroke-linejoin:round}
@@ -4758,29 +4760,41 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
   active=active?null:key;partner=null;refresh();
  }
  // 碎壳可以一路接下去。手指停稳才扣住，划过其他碎片不会帮玩家做选择。
- // 长壳在盘沿试扣时，把两片当作同一个轮廓，向盘内让出空间。
- // 指尖的命中仍以原始落点计算，同一次停留只算一次。
- function fitSeam(a,b,t){
-  const [ox,oy]=chipOffset(a,b,4);
-  const scale=.01*sz,rx=W*.403,ry=H*.40;
-  let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
-  for(const chip of [a,b]){
-   for(const [u,v] of chip.points){
-    const x=u+(chip===a?ox:0),y=v+(chip===a?oy:0);
-    const h=(x*t.c-y*t.s)*scale,k=(x*t.s+y*t.c)*scale;
-    left=Math.min(left,h);right=Math.max(right,h);top=Math.min(top,k);bottom=Math.max(bottom,k);
+ // 拿起和试扣共用真实壳沿。先平移让出边距，长壳横跨整屏时往长边转，不缩放壳纹。
+ function chipBounds(a,lean,zoom,b=null){
+  const [ox,oy]=b?chipOffset(a,b,4):[0,0];
+  const scale=sz/100,margin=5;
+  const turn=shortest(2*((portrait?90:0)-lean))/2;
+  const steps=Math.max(1,Math.ceil(Math.abs(turn)/10));
+  for(let i=0;i<=steps;i++){
+   const angle=lean+turn*i/steps,r=angle*Math.PI/180,c=Math.cos(r),s=Math.sin(r);
+   const dx=(ox*c-oy*s)*scale,dy=(ox*s+oy*c)*scale;
+   let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+   for(const chip of b?[a,b]:[a]){
+    for(const [u,v] of chip.points){
+     const x=(u*c-v*s)*scale*zoom+(chip===a?dx:0);
+     const y=(u*s+v*c)*scale*zoom+(chip===a?dy:0);
+     left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+    }
+   }
+   if(i===steps||(right-left<=W-2*margin&&bottom-top<=H-2*margin)){
+    // 竖屏避开上下两排按钮，横屏避开左右工具栏。空间紧时优先显示完整壳沿。
+    const box=table.getBoundingClientRect(),key=q('#hs-pick').getBoundingClientRect();
+    const inset=portrait?(key.bottom-box.top)*H/box.height:(key.right-box.left)*W/box.width;
+    const padX=portrait?margin:Math.min(Math.max(margin,inset),(W-right+left)/2);
+    const padY=portrait?Math.min(Math.max(margin,inset),(H-bottom+top)/2):margin;
+    return {angle,dx,dy,minX:padX-W/2-left,maxX:W/2-padX-right,
+     minY:padY-H/2-top,maxY:H/2-padY-bottom};
    }
   }
-  const size=Math.min(1,1.72*rx/(right-left),1.72*ry/(bottom-top));
-  const mx=(left+right)*.5*size,my=(top+bottom)*.5*size;
-  const cx=t.x+mx,cy=t.y+my;
-  const edge=Math.hypot(cx/Math.max(8,rx-(right-left)*.47*size),cy/Math.max(8,ry-(bottom-top)*.47*size));
-  const shift=edge>1?1/edge-1:0;
-  const x=cx*shift,y=cy*shift;
-  const px=x*table.clientWidth/W,py=y*table.clientHeight/H;
-  return {size,x:((ox*t.c-oy*t.s)*scale*size+t.x)*table.clientWidth/W+px,
-   y:((ox*t.s+oy*t.c)*scale*size+t.y)*table.clientHeight/H+py,
-   target:'translate(-50%,-50%) translate('+px+'px,'+py+'px) rotate('+t.lean+'deg) scale('+size+')'};
+ }
+ // 保持两片同比例、同方向，只移动预览，命中和停留仍然跟着手指。
+ function fitSeam(a,b,t){
+  const f=chipBounds(a,t.lean,1,b);
+  const x=Math.max(f.minX,Math.min(f.maxX,t.x)),y=Math.max(f.minY,Math.min(f.maxY,t.y));
+  const sx=table.clientWidth/W,sy=table.clientHeight/H;
+  return {angle:f.angle,x:(x+f.dx)*sx,y:(y+f.dy)*sy,
+   target:'translate(-50%,-50%) translate('+((x-t.x)*sx)+'px,'+((y-t.y)*sy)+'px) rotate('+f.angle+'deg)'};
  }
  function clearStitch(hand){
   hand.stitch?.remove();hand.stitch=null;
@@ -4827,23 +4841,21 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
   const box=table.getBoundingClientRect();
   hand.x=box.left+box.width*(.5+p.x/W);hand.y=box.top+box.height*(.5+p.y/H);
   el.classList.add('hs-drag','hs-down');
-  carryChip(hand,hand.px-hand.x,hand.py-hand.y,p.lean);
+  carryChip(hand,hand.px-hand.x,hand.py-hand.y);
   if(!minimal){
    const base='translate(-50%,-50%) scale(';
-   goal.svg.animate([.91,1.13,1.09].map(s=>({transform:base+s+')'})),{duration:170,easing:'ease-out'});
+   goal.svg.animate([1,1.12,1.09].map(s=>({transform:base+s+')'})),{duration:170,easing:'ease-out'});
   }
  }
- function carryChip(hand,dx,dy,angle){
-  // 拇指与壳错开一点，长壳缩到不遮住下一道断口的大小。判断落点始终跟随手指。
-  const box=table.getBoundingClientRect(),p=slotOf(hand.key),c=chipOf(hand.key);
-  const w=(c.w+8)*sz*.01*box.width/W,h=(c.h+8)*sz*.01*box.height/H;
-  const short=Math.min(box.width,box.height),size=Math.min(1,short*.36/Math.max(w,h));
-  const edgeX=(Math.abs(p.c)*w+Math.abs(p.s)*h)*size*.55,edgeY=(Math.abs(p.s)*w+Math.abs(p.c)*h)*size*.55;
-  const x0=(.5+p.x/W)*box.width,y0=(.5+p.y/H)*box.height;
-  const x=Math.max(edgeX,Math.min(box.width-edgeX,x0+dx)),rise=hand.touch?Math.min(40,short*.095):12;
-  const y=Math.max(edgeY,Math.min(box.height-edgeY,y0+dy-rise));
-  const tilt=minimal?0:Math.max(-14,Math.min(14,(dy*p.c-dx*p.s)*.24));
-  hand.el.style.transform='translate(-50%,-50%) translate('+(x-x0)+'px,'+(y-y0)+'px) perspective(600px) rotate('+angle+'deg) rotateX('+tilt+'deg) scale('+size+')';
+ function carryChip(hand,dx,dy){
+  const p=slotOf(hand.key);
+  // 一次拿起只算一次边界，接成新壳块才重算。留出 9% 的提起放大和连拼时的轻弹。
+  if(hand.carry?.slot!==p)hand.carry={slot:p,...chipBounds(chipOf(hand.key),p.lean,1.12)};
+  const f=hand.carry,box=table.getBoundingClientRect(),sx=box.width/W,sy=box.height/H;
+  const rise=hand.touch?Math.min(56,Math.min(box.width,box.height)*.14):12;
+  const x=Math.max(f.minX,Math.min(f.maxX,p.x+dx/sx));
+  const y=Math.max(f.minY,Math.min(f.maxY,p.y+(dy-rise)/sy));
+  hand.el.style.transform='translate(-50%,-50%) translate('+((x-p.x)*sx)+'px,'+((y-p.y)*sy)+'px) rotate('+f.angle+'deg)';
  }
  function underFinger(hand,e){
   // 刚接好时，底下即使还有一片也不能自动再接。
@@ -5060,10 +5072,11 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
   if(held.chain){
    const fit=held.fit;
    el.classList.toggle('hs-magnet',!!fit);
-   if(!fit){carryChip(held,dx,dy,angle);return}
-   angle+=shortest(angleOf(slotOf(hit))-angleOf(p));
+   if(!fit){carryChip(held,dx,dy);return}
+   const start=held.carry?.angle??angle;
+   angle=start+shortest(fit.angle-start);
    dx=fit.x-p.x*table.clientWidth/W;dy=fit.y-p.y*table.clientHeight/H;
-   el.style.transform='translate(-50%,-50%) translate('+dx+'px,'+dy+'px) rotate('+angle+'deg) scale('+fit.size+')';
+   el.style.transform='translate(-50%,-50%) translate('+dx+'px,'+dy+'px) rotate('+angle+'deg)';
    return;
   }
   // 其余玩法仍可以对任意两片试合。
