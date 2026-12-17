@@ -294,7 +294,6 @@ body #half-shells{width:min(100%,1260px,calc((100dvh - 144px)*1.75));box-shadow:
 @media(max-height:560px) and (min-aspect-ratio:6/5){
  body #half-shells[data-mode="5"] #hs-rhythm{width:144px;min-height:34px;font-size:11px}
  body #half-shells[data-mode="5"] #hs-rhythm b{font-size:11px}
- body #half-shells[data-mode="5"] #hs-home{flex:none;width:95px}
 }
 @media(max-height:510px) and (max-aspect-ratio:6/5),(max-width:480px) and (min-aspect-ratio:4/5) and (max-height:600px){
  body #half-shells[data-mode="5"] #hs-rhythm{min-height:33px;font-size:11px;line-height:1.4}
@@ -932,6 +931,47 @@ body #half-shells[data-screen=play] :is(#hs-duel,#pk-toast){top:1.5%}
  body #half-shells[data-screen=play] .hs-head #hs-clock{font-size:13px}
  body #half-shells[data-screen=play][data-mode="5"] .hs-head .hs-name #hs-level-title{display:none}
 }
+/* 玩法说明独立于盘面的尺寸。收起或展开时，盘里每一片都留在原位。 */
+#half-shells .guide-label{display:grid;min-width:0;align-self:stretch;align-items:center}
+#half-shells .guide-label>*{grid-area:1/1}
+body #half-shells[data-screen=play] .hs-foot .guide-label output{padding-right:17px}
+body #half-shells[data-screen=play] .hs-foot .hs-panel #hs-guide{pointer-events:auto;position:relative}
+body #half-shells[data-screen=play] .hs-foot .hs-panel #hs-guide[aria-expanded=true]{
+ width:100%;height:100%;min-height:38px;display:flex;align-items:center;justify-content:flex-end;
+ border-radius:10px;place-self:stretch;color:var(--ink-ware)
+}
+#half-shells #hs-guide[aria-expanded=true]::before,#half-shells #hs-guide[aria-expanded=true]::after{content:none}
+body #half-shells[data-screen=play] .hs-foot #hs-guide[aria-expanded=true] svg{width:14px;height:14px;stroke-width:2.2}
+#half-shells #hs-guide[aria-expanded=true] .guide-book,#half-shells #hs-guide[aria-expanded=false] .guide-close{display:none}
+#half-shells #hs-guide[aria-expanded=true]:focus-visible{outline-color:var(--leaf)}
+body #half-shells[data-screen=play] .hs-foot .hs-panel.folded{
+ width:var(--hit);min-height:0;height:var(--hit);border:none;padding:0;gap:0;background:transparent;box-shadow:none
+}
+body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width:100%;height:100%}
+@media(min-aspect-ratio:11/10){
+ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded{right:calc((var(--rail) - var(--hit)) / 2)}
+ body #half-shells[data-screen=play] .hs-foot .guide-label output{padding-right:0;padding-bottom:13px}
+ body #half-shells[data-screen=play] .hs-foot .hs-panel #hs-guide[aria-expanded=true]{
+  align-items:flex-end;justify-content:center
+ }
+ body #half-shells[data-screen=play] .hs-foot #hs-guide[aria-expanded=true] svg{transform:rotate(-90deg)}
+}
+@media(max-width:365px) and (max-aspect-ratio:11/10){
+ body #half-shells[data-screen=play] .hs-foot .hs-panel #hs-view{width:46px}
+ body #half-shells[data-screen=play] .hs-foot .guide-label output{padding-right:13px}
+}
+/* 牌面向中间合拢。过渡层不接收点击，不改变盘面布局。 */
+@media(prefers-reduced-motion:no-preference){
+#half-shells .hs-panel.folded::before{
+ content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ background:#fff9eaf5;border-radius:18px;box-shadow:var(--lift);pointer-events:none;opacity:0;
+ animation:guide-fold .2s cubic-bezier(.2,.7,.25,1) both
+}
+}
+@keyframes guide-fold{
+ from{width:var(--guide-w);height:var(--guide-h);opacity:1}
+ to{width:calc(.8 * var(--hit));height:calc(.8 * var(--hit));opacity:0}
+}
 </style>
 <svg class="hs-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 
@@ -1520,7 +1560,19 @@ body #half-shells[data-screen=play] :is(#hs-duel,#pk-toast){top:1.5%}
    <svg id="hs-view" aria-hidden="true" viewBox="-147 -68 294 136"></svg>
    <svg class="hs-glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21M7 10h6M10 7v6"/></svg>
   </button>
-  <output aria-live="polite"><strong id="hs-title"></strong><span id="hs-desc"></span></output>
+  <div class="guide-label">
+   <output id="hs-guide-copy" aria-live="polite"><strong id="hs-title"></strong><span id="hs-desc"></span></output>
+   <button id="hs-guide" class="desk-key" type="button" aria-label="收起玩法说明" data-key="收起玩法说明" title="收起玩法说明" aria-expanded="true" aria-controls="hs-guide-copy hs-loupe">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+     <g class="guide-book">
+      <path d="M12 6C8.9 4 5.4 3.8 2 5v14c3.5-1.3 7-1 10 1 3-2 6.5-2.3 10-1V5C18.6 3.8 15.1 4 12 6Zm0 0v14"/>
+      <path d="M15.3 4.5v7.1l1.9-1.5 1.9 1.5V4.1q-1.9-.1-3.8.4Z" fill="#be652e" stroke="none"/>
+      <path d="M5.1 8.9q1.8-.3 3.8.5m-3.8 3.1q1.8-.3 3.8.5" stroke-width="1.3"/>
+     </g>
+     <path class="guide-close" d="m5 9 7 7 7-7"/>
+    </svg>
+   </button>
+  </div>
  </div>
  <nav class="ps-actions" aria-label="游戏菜单">
   <button type="button" id="hs-home" class="desk-key" data-key="首页" aria-label="首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.6 11.2 8.1-7.1q1.3-1.2 2.6 0l8.1 7.1M5 9.5v9.4q0 1.6 1.7 1.6h3.1v-5.1q0-1.2 1.3-1.2h1.8q1.3 0 1.3 1.2v5.1h3.1q1.7 0 1.7-1.6V9.5"/></svg><span>首页</span></button>
@@ -3350,7 +3402,7 @@ body #half-shells[data-screen=play] :is(#hs-duel,#pk-toast){top:1.5%}
   }else if(needed!==left)prompt('已接好 '+(needed-left)+' / '+needed+' 道缝',left===1?'再扣最后一片':waistTask()?'给下一颗补齐腰身':'可以点两片，也可以连着拖');
   else if(levels[scene].no==='17')prompt('整盖已扣好，剩一只碎盖','沿网纹接好四片，拼齐就扣上');
   else if(levels[scene].no==='22')prompt('八块壳，两只盖','两只底壳都装好了，沿断口拼盖');
-  else if(n===1)prompt('试试一笔拼好四片','拖到另一片，稍停再接着拖');
+  else if(n===1)prompt('试试一笔拼好四片','拖到下一片，稍停再拖');
   else if(waistTask())prompt('给三颗花生补齐腰身','轻点腰片，再点缺口');
   else if(stackedChips())prompt('从碎壳堆里拼出两颗','点露出的壳边，空白处画圈翻动');
   else if(levels[scene].no==='06')prompt('两颗花生的腰身很像','比一比两头的断口和斜纹');
@@ -3464,8 +3516,54 @@ body #half-shells[data-screen=play] :is(#hs-duel,#pk-toast){top:1.5%}
   }else if(last)displayWin();
   if(whole&&!last)prompt(links===2?'一笔拼好一颗':'咔哒，拼好一颗','还剩 '+(n-done.length)+' 颗');
  }
+ // 只计算玩家能看到开局说明的时间。手动展开后，本盘不再自动收起。
+ const guide=q('#hs-guide'),guidePanel=q('.hs-panel'),guideCopy=q('#hs-guide-copy');
+ const guideDelay=4000;
+ let guideTimer=0,guideLeft=0,guideUntil=0;
+ function stopGuide(){
+  if(guideTimer){
+   clearTimeout(guideTimer);guideTimer=0;
+   guideLeft=Math.max(1,guideUntil-performance.now());
+  }
+ }
+ function setGuide(open,animate=true){
+  stopGuide();guideLeft=0;
+  const wasOpen=!guideCopy.hidden;
+  if(!open&&wasOpen&&!minimal){
+   guidePanel.style.setProperty('--guide-w',guidePanel.offsetWidth+'px');
+   guidePanel.style.setProperty('--guide-h',guidePanel.offsetHeight+'px');
+  }
+  guidePanel.classList.toggle('folded',!open);
+  loupe.hidden=guideCopy.hidden=!open;
+  guide.setAttribute('aria-expanded',String(open));
+  guide.title=guide.dataset.key=open?'收起玩法说明':'查看玩法说明';
+  guide.setAttribute('aria-label',guide.title);
+  if(animate&&wasOpen!==open&&!minimal){
+   (open?guidePanel:guide).animate([{opacity:.35,scale:open?'.92':'.76'},{opacity:1,scale:'1'}],
+    {duration:180,easing:'cubic-bezier(.2,.75,.25,1)'});
+  }
+ }
+ function runGuide(){
+  if(guideTimer||!guideLeft||phase!=='live'||document.hidden||sheet.open||!big.hidden)return;
+  guideUntil=performance.now()+guideLeft;
+  guideTimer=setTimeout(()=>{
+   guideTimer=0;
+   if(guidePanel.querySelector('button:active')){guideLeft=200;runGuide();return}
+   if(loupe.matches(':focus-visible')||guide.matches(':focus-visible')){guideLeft=0;return}
+   setGuide(false);
+  },guideLeft);
+ }
+ function introGuide(){
+  setGuide(true,false);guideLeft=guideDelay;runGuide();
+ }
+ guide.onclick=()=>{
+  if(!big.hidden)magnify(false);
+  setGuide(guideCopy.hidden);
+ };
+ document.addEventListener('visibilitychange',()=>document.hidden?stopGuide():runGuide());
  function magnify(on){
   big.hidden=!on;tiles.inert=on;loupe.setAttribute('aria-expanded',String(on));
+  if(on)stopGuide();else runGuide();
   if(on){big.querySelector('svg').setAttribute('viewBox',!usesPieces()&&view.children.length===2&&!view.children[0].getAttribute('href').endsWith('W')?'-110 -112 220 224':view.getAttribute('viewBox'));big.querySelector('svg').replaceChildren(...Array.from(view.children,v=>v.cloneNode(true)));big.focus({preventScroll:true})}
  }
  loupe.onclick=()=>magnify(big.hidden);
@@ -5040,6 +5138,9 @@ body #half-shells[data-screen=play] :is(#hs-duel,#pk-toast){top:1.5%}
  root.addEventListener('keydown',e=>{
   if(sheet.open||inviteSheet.open||e.key!=='Escape')return;
   if(!big.hidden){big.click();return}
+  if(!guideCopy.hidden&&guidePanel.contains(document.activeElement)){
+   setGuide(false);guide.focus({preventScroll:true});return
+  }
   if(phase!=='live')return;
   if(hasPause()&&!active&&!held&&!sweep&&!lit){pause();return}
   stop();active=null;lit=null;refresh();
@@ -5219,6 +5320,8 @@ body #half-shells[data-screen=play] :is(#hs-duel,#pk-toast){top:1.5%}
   if(utensil&&(state==='expired'||state==='full')){
    cancelSpread();layoutKey='';paintPositions();
   }
+  stopGuide();
+  if(state==='full')setGuide(true);
   phase=state;gate.hidden=false;gate.dataset.state=state;
   const isRain=scene===5,paused=state==='paused',expired=state==='expired',full=state==='full';
   if(isRain)showRhythm(spent);
@@ -5303,7 +5406,7 @@ body #half-shells[data-screen=play] :is(#hs-duel,#pk-toast){top:1.5%}
   if(!fromKit&&rollover()){openToday();return}
   if(phase==='expired'){overtime=true;clock.hidden=true}
   if(scene===5&&phase==='ready')planDrops();
-  gate.hidden=true;phase='live';since=performance.now();
+  gate.hidden=true;phase='live';since=performance.now();runGuide();
   if(timed()&&!overtime){interval=setInterval(tick,64);tick()}
   if(scene===5){showDuel();fallingFrame()}
   refresh();save();
@@ -5692,6 +5795,7 @@ body #half-shells[data-screen=play] :is(#hs-duel,#pk-toast){top:1.5%}
   airFrame=requestAnimationFrame(fallingFrame);
  }
  function markClear(){
+  setGuide(true);
   if(continuing()){checkpoint();return}
   finishChallenge();
   const no=isDaily()?dailySlot:levels[scene].no;
@@ -5744,6 +5848,7 @@ body #half-shells[data-screen=play] :is(#hs-duel,#pk-toast){top:1.5%}
   return s;
  }
  function leaveBoard(){
+  stopGuide();guideLeft=0;
   closeKit(true);clearTimeout(noticeTimer);notice.hidden=true;
   cancelSpread();
   if(root.dataset.screen==='play'&&!newerSave){
@@ -5835,6 +5940,7 @@ body #half-shells[data-screen=play] :is(#hs-duel,#pk-toast){top:1.5%}
   layoutSeed=state?state.layoutSeed:firstLayout;
   recoverBasket();
   paintPositions();refresh();
+  introGuide();
   if(phase!=='live')gateFor(phase);
   if(!state&&phase==='live')save();
   if(!state&&no==='01'&&!minimal){crackOpen();foley('crisp',0,.19);foley('scatter',0,.31)}
@@ -6236,7 +6342,7 @@ body #half-shells[data-screen=play] :is(#hs-duel,#pk-toast){top:1.5%}
     packResume=true;gate.hidden=true;
    }
   }
-  fillKit();sheet.showModal();sheet.scrollTop=0;
+  stopGuide();fillKit();sheet.showModal();sheet.scrollTop=0;
  }
  function closeKit(exiting=false){
   const resume=packResume;
@@ -6245,7 +6351,7 @@ body #half-shells[data-screen=play] :is(#hs-duel,#pk-toast){top:1.5%}
   if(!exiting&&resume&&phase==='paused'){
    if(document.hidden)gate.hidden=false;
    else start(true);
-  }
+  }else if(!exiting)runGuide();
  }
  function useKit(kind){
   if(!kitAllowed(kind))return;
