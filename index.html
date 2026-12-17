@@ -1458,7 +1458,7 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
   <p>两瓣一合，咔嗒一声。</p>
   <button type="button" id="hs-continue" class="ps-choice">
    <svg viewBox="-92 -58 184 116" aria-hidden="true"><use href="#ps-whole" transform="rotate(-15) scale(.95)"/></svg>
-   <span><strong id="hs-main-title">拼一盘</strong><small id="hs-main-info">第 01 关 · 脆响</small></span>
+   <span><strong id="hs-main-title">拼一盘</strong><small id="hs-main-info">第 01 关 · 找另一半</small></span>
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
   </button>
   <button type="button" id="hs-endless" class="ps-choice">
@@ -1651,7 +1651,9 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
   {no:'24',name:'留一粒',count:6,desc:'合壳 · 留种',icon:'keep-seed',combo:true},
   {no:'daily',name:'每日一盘',count:14,seconds:60}
  ];
- const pathIds=[7,8,0,6,9,10,1,2,12,13,14,15,16,17,18,19,20,11,21,22,3,23,4,24];
+ // no 是原玩法和存档的固定编号。number 只表示这次编排中的位置。
+ const pathIds=[0,16,7,6,12,8,1,2,9,13,14,15,10,17,18,19,20,11,21,22,3,23,4,24];
+ pathIds.forEach((id,i)=>{levels[id].number=String(i+1).padStart(2,'0')});
  // 组合关按同一颗题目种子分段生成。同一盘始终沿用原来的器皿和已经补好的纹路。
  const routes={
   '17':[{seat:true,count:2,size:6,oneLid:true,task:'装仁'},{chips:true,count:1,task:'拼盖'}],
@@ -2545,6 +2547,7 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
  function showCoat(){
   const pair=partner?[active,partner]:lit;
   const total=n*coatBits(levels[scene].no).length,left=parts.size-(n-done.length);
+  if(!steps()&&n===1)markTrail(total-left,'已贴 '+(total-left)+' 片红皮，共 '+total+' 片');
   view.replaceChildren();
   view.setAttribute('viewBox','-64 -37 128 74');
   if(pair){
@@ -3022,6 +3025,7 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
  function showSeats(){
   const final=phase==='won',closed=atHome(),pair=partner?[active,partner]:lit;
   const m=seats.where.length,placed=seatCount(),swap=swapSeat();
+  if(!steps()&&n===1)markTrail(placed+done.length,final?'已扣盖':closed?'三粒已入窝，等扣盖':'已入窝 '+placed+' 粒，共 '+m+' 粒');
   view.replaceChildren();
   const preview=(c,x=0,scale=1)=>{
    if(c.kind==='well'){
@@ -3055,7 +3059,7 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
   else if(leg().oneLid)prompt(placed?'已入窝 '+placed+' / 6 粒':'六粒仁，两只三窝壳','每窝一粒，装齐再挑整盖');
   else if(levels[scene].no==='22')prompt(placed?'已入窝 '+placed+' / 5 粒':'两粒带着刚补好的撕纹','五粒仁入窝，再拼两只碎盖');
   else if(placed)prompt('已放好 '+placed+' / '+m+' 粒','剩下的花生仁各有一个窝');
-  else prompt(n===1?'把三粒花生仁放回壳里':'七粒花生仁，三只底壳',n===1?'点一粒仁，再点空窝':'看长短和胖瘦，先装仁再选盖');
+  else prompt(n===1?'把三粒花生仁放回壳里':'七粒花生仁，三只底壳',n===1?'按大小入窝，再扣盖':'看长短和胖瘦，先装仁再选盖');
  }
  // 仁落下时略弹一次。拿起上盖时沿长边微倾，扣稳时发出脆响。
  function seatFlight(piece,target,start,end,size,oldBed,reveal,last){
@@ -3358,6 +3362,11 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
   if(best>32)return [a.w/2+b.w/2+gap+6,0];
   return [v.x-b.x-u.x+a.x+v.dy*(gap+4)/len,v.y-b.y-u.y+a.y-v.dx*(gap+4)/len];
  }
+ function markTrail(made,label){
+  const trail=q('#hs-trail');
+  for(const [i,dot] of Array.from(trail.children).entries())dot.className=i<made?'past':i===made?'here':'';
+  trail.setAttribute('aria-label',label);
+ }
  function showChips(){
   const all=phase==='won',pair=partner?[active,partner]:lit;
   view.replaceChildren();
@@ -3382,9 +3391,8 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
   }
   const needed=n*(waistTask()?2:3),left=parts.size-(n-done.length);
   if(!steps()){
-   const trail=q('#hs-trail'),made=needed-left;
-   for(let j=0;j<needed;j++)trail.children[j].className=j<made?'past':j===made?'here':'';
-   trail.setAttribute('aria-label','已接 '+made+' 道缝，共 '+needed+' 道');
+   const made=needed-left;
+   markTrail(made,'已接 '+made+' 道缝，共 '+needed+' 道');
   }
   if(all)prompt(bestRun===3?(n===1?'一笔拼好了一颗':n+' 颗都拼好了'):(n===1?'咔哒，一颗拼好了':n+' 颗花生拼好了'),
    (bestRun===3?'一笔连上 4 片':'接好 '+needed+' 次')+' · 试错 '+(attempts-needed)+' 次');
@@ -4310,7 +4318,7 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
  // 点「翻动」时略微错开落盘时间。触碰即落稳，避免打断操作。
  const landing=new Set();
  function settle(){for(const a of landing)a.cancel();landing.clear()}
- // 第一盘先看到这一颗完整的花生。裂纹沿本局的实际断口生长，四片随后各自落向可抓取的位置。
+ // 「脆响」先看到这一颗完整的花生。裂纹沿本局的实际断口生长，四片随后各自落向可抓取的位置。
  function crackOpen(){
   if(minimal||parts.size!==4)return;
   const layer=svg('g',{'pointer-events':'none'},fx),start=performance.now();
@@ -4384,6 +4392,22 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
  function prompt(title,text){
   q('#hs-title').textContent=title;q('#hs-desc').textContent=text;
  }
+ // 第一盘只轻轻抬起一瓣，不替玩家选中。触碰时立即停止，不影响翻动和提示次数。
+ const firstPair=()=>scene===0&&!attempts&&!done.length&&!hints&&!book.clear[levels[scene].no];
+ const singleCode=()=>codes[outlines.findIndex(p=>p.cups.length===1)];
+ let nudge;
+ function stopNudge(){nudge?.cancel();nudge=null}
+ root.addEventListener('pointerdown',stopNudge,true);
+ root.addEventListener('keydown',stopNudge,true);
+ function nudgeShell(){
+  if(minimal||!firstPair())return;
+  const piece=parts.get(singleCode()+'L');
+  if(!piece)return;
+  nudge=piece.svg.animate([1,1.115,1].map(scale=>({
+   transform:'translate(-50%,-50%) scale('+scale+')'
+  })),{delay:1050,duration:610,easing:'ease-in-out'});
+  nudge.onfinish=()=>{nudge=null};
+ }
  function showView(first,second,joined=false){
   view.replaceChildren();
   view.setAttribute('viewBox','-147 -68 294 136');
@@ -4401,6 +4425,13 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
     const row=Math.floor(i/across),cols=Math.min(across,done.length-row*across);
     use('hs-n'+codes[id]+'W',view,move((i%across-(cols-1)/2)*(284/across),done.length>across?row*52-26:0,1.36/across,-8));
    });
+   return;
+  }
+  if(!first&&firstPair()){
+   const code=singleCode();
+   view.setAttribute('viewBox','-105 -57 210 114');
+   use('hs-n'+code+'L',view,move(-44,0,1,-90));
+   use('hs-n'+code+'R',view,move(44,0,1,-90));
    return;
   }
   if(!first){if(scene===1||scene>=3){use('pt-twin',view,move(0,0,1.6,-9));return}first='0L';second='0R'}
@@ -4486,10 +4517,12 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
   else if(isSpread()&&phase==='live'&&scene!==5)prompt(spreadKind()==='sieve'?'竹筛摊开了整盘':'上层壳吹到了盘边','趁现在合几对，稍后自动归位');
   else if(levels[scene].no==='24')prompt('先合上六对留仁壳','每窝一粒，合完再挑一粒留种');
   else if(levels[scene].no==='20')prompt('刚补过的仁藏在壳里','对照腰线和红仁位置，合上六对');
+  else if(firstPair())prompt('先找只有一个窝的','点两瓣，或拖到一起');
   else if(scene===0)prompt('点两瓣，或拖到一起','从空白处画大圈翻动');
   else if(scene===1)prompt(overtime?'慢慢拼完':'36 秒，合上 6 对','先数窝，再看收腰 · 错配不扣时');
   else if(scene===18)prompt(overtime?'慢慢拼完':'35 秒，合上 7 对',overtime?'空壳看腰线，红仁找互补':'先数窝 · 错配扣 2 秒');
   else if(scene===21)prompt(overtime?'慢慢拼完':'40 秒，合上 8 对',overtime?'空壳看腰线，红仁找互补':'点露出的壳边 · 错配扣 2 秒');
+  else if(scene===6&&!attempts&&!book.clear[levels[scene].no]&&pack.stock.sieve)prompt('先合露出来的两瓣','左下道具篮有竹筛');
   else if(scene===6)prompt('点露出的壳边翻到上面','从空白处画大圈翻动');
   else if(scene===14){
    const red=outlines.filter((p,i)=>p.pattern!==undefined&&!done.includes(i)).length;
@@ -5861,7 +5894,7 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
   return s;
  }
  function leaveBoard(){
-  stopGuide();guideLeft=0;
+  stopNudge();stopGuide();guideLeft=0;
   closeKit(true);clearTimeout(noticeTimer);notice.hidden=true;
   cancelSpread();
   if(root.dataset.screen==='play'&&!newerSave){
@@ -5893,14 +5926,16 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
   // 21 和 23 共用同一批壳，位置、角度和遮挡由各自的布局种子控制。
   firstLayout=(Math.imul(seed,0x9e3779b9)^0x34578^(scene===4?0x6bf54a3e:0))>>>0;
   root.dataset.screen='play';root.dataset.mode=scene;root.toggleAttribute('data-rival',scene===5&&!!challenge);
-  root.dataset.stage=no;
+  const number=spec.number??no;
+  root.dataset.stage=number;
   root.toggleAttribute('data-combo',!!spec.combo);
   const trail=q('#hs-trail');
   trail.replaceChildren();trail.removeAttribute('aria-label');
-  root.toggleAttribute('data-seams',!!spec.chips&&!spec.combo);
-  if(spec.chips&&!spec.combo){
-   for(let j=0;j<n*(waistTask()?2:3);j++)trail.append(document.createElement('i'));
-  }
+  // 短盘按动作标进度。竹篮仍只数完成的花生，组合关继续显示大步骤。
+  const marks=spec.combo?0:spec.chips?n*(waistTask()?2:3):
+   spec.seat&&n===1?4:spec.coat&&n===1?coatBits(no).length:0;
+  root.toggleAttribute('data-seams',marks>0);
+  for(let j=0;j<marks;j++)trail.append(document.createElement('i'));
   if(spec.combo){
    for(const [j,s] of steps().entries()){
     const mark=document.createElement('i');
@@ -5909,9 +5944,9 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
    }
    trail.setAttribute('aria-label','第 '+(segment+1)+' 步，共 '+steps().length+' 步，'+spec.task);
   }
-  q('#hs-level-title').textContent=scene===5||isDaily()?spec.name:no+' '+spec.name;
-  q('#hs-level-title').dataset.short=isDaily()?'每日':no+' 关';
-  q('#hs-level-title').setAttribute('aria-label',scene===5?'花生雨， 无尽模式':isDaily()?dailyDate()+'每日一盘':'第 '+no+' 关，'+spec.name);
+  q('#hs-level-title').textContent=scene===5||isDaily()?spec.name:number+' '+spec.name;
+  q('#hs-level-title').dataset.short=isDaily()?'每日':number+' 关';
+  q('#hs-level-title').setAttribute('aria-label',scene===5?'花生雨， 无尽模式':isDaily()?dailyDate()+'每日一盘':'第 '+number+' 关，'+spec.name);
   q('#hs-pick').hidden=scene===5||isDaily();
   q('#hs-home span').textContent='首页';
   q('#hs-home').title=scene===5?'结束本局，返回首页':'返回首页';
@@ -5954,6 +5989,7 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
   recoverBasket();
   paintPositions();refresh();
   introGuide();
+  if(!state)nudgeShell();
   if(phase!=='live')gateFor(phase);
   if(!state&&phase==='live')save();
   if(!state&&no==='01'&&!minimal){crackOpen();foley('crisp',0,.19);foley('scatter',0,.31)}
@@ -6125,6 +6161,8 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
    const journey=JSON.parse(localStorage.getItem(journeyKey));
    if(Array.isArray(journey?.seen))for(const no of journey.seen)if(pathIds.some(id=>levels[id].no===no))visited.add(no);
    lastStop=pathIds.find(id=>levels[id].no===journey?.at);
+   // 重排前已结束的早期关卡，先从新路线补未玩的关。未拼完的仍接着原盘。
+   if(journey?.order!==2&&lastStop!==undefined&&+levels[lastStop].number<=13&&!pending(lastStop))lastStop=undefined;
   }catch{}
  }
  loadJourney();
@@ -6136,7 +6174,7 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
   if(!pathIds.includes(id))return;
   lastStop=id;
   visited.add(levels[id].no);
-  try{localStorage.setItem(journeyKey,JSON.stringify({at:levels[id].no,seen:[...visited]}))}catch{}
+  try{localStorage.setItem(journeyKey,JSON.stringify({order:2,at:levels[id].no,seen:[...visited]}))}catch{}
  }
  function homeStop(){
   if(lastStop===undefined)return pathIds.find(id=>pending(id))??pathIds.find(id=>!book.clear[levels[id].no])??pathIds[0];
@@ -6144,15 +6182,17 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
   const next=pathIds.indexOf(lastStop)+1;
   return pathIds.slice(next).concat(pathIds.slice(0,next)).find(id=>!book.clear[levels[id].no])??lastStop;
  }
- const concealed=no=>Number(no)%4===0&&!visited.has(no);
- const shownName=info=>concealed(info.no)?'神秘一盘':info.name;
+ const concealed=info=>Number(info.number)%4===0&&!visited.has(info.no);
+ const shownName=info=>concealed(info)?'神秘一盘':info.name;
  function previewNext(id){
   const btn=q('#hs-next');
   if(id===undefined){btn.textContent='返回选关';return}
   const info=levels[id],preview=document.createElement('span');
   preview.className='ps-reveal';
-  preview.textContent=shownName(info);
-  btn.replaceChildren('下一关 '+info.no+' ',preview);
+  // 只预告下一盘的动作，保留未揭晓的特别关。
+  const teaser={'13':'装仁扣盖','01':'一笔拼壳','09':'补上红皮','02':'两颗混拼','07':'36 秒合壳'};
+  preview.textContent=concealed(info)?'神秘一盘':teaser[info.no]||info.name;
+  btn.replaceChildren('下一关 '+info.number+' ',preview);
  }
 
  function updateMenus(){
@@ -6161,7 +6201,7 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
   q('#hs-cleared').textContent=passed+' / '+pathIds.length;
   const go=homeStop(),dest=levels[go];
   q('#hs-main-title').textContent=pending(go)?'接着拼':passed===pathIds.length?'再拼一盘':visited.size?'接着拼':'拼一盘';
-  q('#hs-main-info').textContent='第 '+dest.no+' 关 · '+shownName(dest);
+  q('#hs-main-info').textContent='第 '+dest.number+' 关 · '+shownName(dest);
   q('#hs-story-note').textContent=passed?'已过 '+passed+' 关':'自由挑选';
   q('#hs-rain-info').textContent=best.rain?'无尽 · 最高 '+best.rain+' 对':'无尽模式';
   for(const btn of map.children){
@@ -6174,14 +6214,14 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
     s?'继续 '+s.done.length+'/'+info.count:info.seconds&&saved?'最快 '+formatTime(saved):book.clear[info.no]?'已完成':'';
    marker.textContent=note;marker.hidden=!note;
    btn.classList.toggle('hs-passed',!!book.clear[info.no]);
-   const mystery=concealed(info.no),label=shownName(info),desc=mystery?'点开揭晓':info.desc;
+   const mystery=concealed(info),label=shownName(info),desc=mystery?'点开揭晓':info.desc;
    btn.classList.toggle('ps-mystery',mystery);
    if(id===go&&visited.size&&passed<pathIds.length)btn.setAttribute('aria-current','step');
    else btn.removeAttribute('aria-current');
    btn.querySelector('use').setAttribute('href','#ps-'+(mystery?'mystery':info.icon));
    btn.querySelector('strong').textContent=label;
    btn.querySelector('.hs-details').textContent=desc;
-   btn.setAttribute('aria-label','第 '+info.no+' 关 '+label+'，'+desc+(note?'，'+note:''));
+   btn.setAttribute('aria-label','第 '+info.number+' 关 '+label+'，'+desc+(note?'，'+note:''));
   }
  }
  function menu(screen,manual=true){
@@ -6207,7 +6247,7 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
   const seed=isDaily()?today():resume?.itemSeed||(scene===4&&book.pairSeed)||freshSeed();
   begin(seed,resume);
   if(!resume&&manual&&phase==='live'&&levels[id].no!=='01'){toss();foley('scatter')}
-  if(manual)setHash(levels[id].no);
+  if(manual)setHash(levels[id].number?'p'+levels[id].number:levels[id].no);
  }
  function followRoute(){
   if(sheet.open)closeKit(true);
@@ -6215,7 +6255,8 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
   const key=location.hash.slice(1).toLowerCase();
   const target=readChallenge();
   if(target&&['','rain','wechat_redirect'].includes(key)){enter(5,false,target);return}
-  let id=levels.findIndex(l=>l.no===key);
+  // 新关号走 #p01 至 #p24。保留已分享的 #01 等老链接，继续打开当时的玩法。
+  let id=/^p[0-9]{2}$/.test(key)?levels.findIndex(l=>l.number===key.slice(1)):levels.findIndex(l=>l.no===key);
   if(id===-1)id=aliases.indexOf(key);
   if(id>=0)enter(id,false);else menu(key==='levels'?'levels':'home',false);
  }
@@ -6225,8 +6266,8 @@ body #half-shells[data-screen=play] .hs-foot .hs-panel.folded .guide-label{width
  }
  for(const id of pathIds){
   const spec=levels[id],button=document.createElement('button');
-  button.type='button';button.dataset.level=spec.no;button.dataset.scene=id;
-  button.innerHTML='<div class="hs-no"><b>'+spec.no+'</b><span hidden class="hs-progress"></span></div><svg viewBox="-100 -50 200 100" aria-hidden="true"><use/></svg><strong></strong><span class="hs-details"></span>';
+  button.type='button';button.dataset.level=spec.number;button.dataset.scene=id;
+  button.innerHTML='<div class="hs-no"><b>'+spec.number+'</b><span hidden class="hs-progress"></span></div><svg viewBox="-100 -50 200 100" aria-hidden="true"><use/></svg><strong></strong><span class="hs-details"></span>';
   button.onclick=()=>{prime();enter(id)};
   map.append(button);
  }
